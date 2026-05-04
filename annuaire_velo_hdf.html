@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filière Vélo — Hauts-de-France</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --blue: #0050a4;
+    --green: #8DC63F;
+    --black: #111111;
+    --white: #ffffff;
+    --grey-light: #f2f4f7;
+    --grey-mid: #e0e5ed;
+    --grey-text: #555f6e;
+    --font-head: 'Barlow Condensed', 'Arial Black', sans-serif;
+    --font-body: 'Barlow', Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--blue);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,80,164,0.25);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .logo-block {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .logo-main {
+    font-family: var(--font-head);
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .logo-main span {
+    color: var(--green);
+  }
+  .logo-sub {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .header-tagline {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #003880 60%, #001f50 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 320px; height: 320px;
+    border: 3px solid rgba(141,198,63,0.15);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -40px;
+    width: 200px; height: 200px;
+    border: 2px solid rgba(141,198,63,0.1);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-kicker {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    color: var(--green);
+    font-style: normal;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 500px;
+    margin: 10px auto 0;
+    line-height: 1.5;
+  }
+
+  /* INTENT SELECTOR */
+  .intent-section {
+    background: var(--grey-light);
+    padding: 36px 24px;
+    border-bottom: 3px solid var(--green);
+  }
+  .intent-section h2 {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--grey-text);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .intent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .intent-btn {
+    background: var(--white);
+    border: 2px solid var(--grey-mid);
+    border-radius: 10px;
+    padding: 18px 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+  }
+  .intent-btn:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 16px rgba(0,80,164,0.12);
+    transform: translateY(-2px);
+  }
+  .intent-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+    box-shadow: 0 6px 20px rgba(0,80,164,0.3);
+    transform: translateY(-2px);
+  }
+  .intent-btn .icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .intent-btn .label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .intent-btn .desc {
+    font-size: 0.73rem;
+    color: var(--grey-text);
+    line-height: 1.4;
+  }
+  .intent-btn.active .desc {
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* FILTERS BAR */
+  .filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding: 16px 18px;
+    background: var(--grey-light);
+    border-radius: 10px;
+    border: 1px solid var(--grey-mid);
+  }
+  .filter-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--grey-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .filter-select {
+    border: 1.5px solid var(--grey-mid);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--black);
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .filter-select:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    border: 1.5px solid var(--grey-mid);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.15s;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,80,164,0.1);
+  }
+  .results-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--grey-text);
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  .results-count strong {
+    color: var(--blue);
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .section-title span { color: var(--blue); }
+  .section-sub {
+    font-size: 0.85rem;
+    color: var(--grey-text);
+    margin-bottom: 24px;
+  }
+
+  /* FEATURED CARDS */
+  .featured-banner {
+    background: linear-gradient(120deg, #001f50, var(--blue));
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .featured-banner .badge {
+    background: var(--green);
+    color: var(--black);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .featured-banner p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--grey-mid);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 6px 24px rgba(0,80,164,0.12);
+    transform: translateY(-2px);
+  }
+  .card.featured {
+    border-color: var(--green);
+    border-width: 2px;
+    box-shadow: 0 4px 16px rgba(141,198,63,0.2);
+  }
+  .card.featured:hover {
+    border-color: var(--blue);
+    box-shadow: 0 8px 28px rgba(0,80,164,0.18);
+  }
+
+  .card-head {
+    padding: 16px 18px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .card.featured .card-icon {
+    background: linear-gradient(135deg, var(--blue), #003880);
+    box-shadow: 0 3px 10px rgba(0,80,164,0.3);
+  }
+  .card-title-block { flex: 1; min-width: 0; }
+  .card-name {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--black);
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+  }
+  .card-name .star {
+    color: var(--green);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    background: rgba(141,198,63,0.12);
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .card-location {
+    font-size: 0.75rem;
+    color: var(--grey-text);
+    margin-top: 3px;
+  }
+  .type-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .card-body {
+    padding: 14px 18px;
+    flex: 1;
+  }
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--grey-text);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--grey-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .card-contact a {
+    font-size: 0.75rem;
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .card-contact a:hover { text-decoration: underline; }
+  .card-contact .phone {
+    font-size: 0.75rem;
+    color: var(--grey-text);
+  }
+  .btn-cta {
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.15s;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-cta:hover { background: #003880; }
+
+  /* TYPE BADGE COLORS */
+  .type-magasin { background: rgba(0,80,164,0.1); color: #0050a4; }
+  .type-reparation { background: rgba(141,198,63,0.15); color: #5a8a1a; }
+  .type-location { background: rgba(255,165,0,0.12); color: #b36a00; }
+  .type-fabricant { background: rgba(220,50,50,0.1); color: #991111; }
+  .type-formation { background: rgba(100,60,180,0.1); color: #5a20c0; }
+  .type-association { background: rgba(0,150,100,0.1); color: #006644; }
+  .type-conseil { background: rgba(0,160,200,0.12); color: #007090; }
+  .type-recycleur { background: rgba(80,140,60,0.12); color: #3a7020; }
+  .type-cluster { background: rgba(20,20,20,0.08); color: #333; }
+  .type-stationnement { background: rgba(60,60,200,0.1); color: #2020a0; }
+
+  /* SPECIAL INFO BLOCKS */
+  .info-block {
+    background: var(--grey-light);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .info-block.green { border-color: var(--green); }
+  .info-block h3 {
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .info-block p {
+    font-size: 0.82rem;
+    color: var(--grey-text);
+    line-height: 1.55;
+  }
+  .info-block a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .info-block a:hover { text-decoration: underline; }
+
+  .info-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .info-link-pill {
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .info-link-pill:hover {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  /* EVENTS BLOCK */
+  .events-block {
+    background: linear-gradient(135deg, var(--blue) 0%, #001f50 100%);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+  .events-block h3 {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .events-block p {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .events-block a.btn-cta {
+    background: var(--green);
+    color: var(--black);
+    display: inline-block;
+  }
+  .events-block a.btn-cta:hover {
+    background: #6fa020;
+    color: var(--white);
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--grey-text);
+  }
+  .empty-state .big-icon { font-size: 3rem; margin-bottom: 16px; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* TER BANNER */
+  .ter-banner {
+    background: linear-gradient(135deg, #001f50 0%, var(--blue) 100%);
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 0;
+  }
+  .ter-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .ter-banner .ter-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ter-banner h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .ter-banner h2 em { color: var(--green); font-style: normal; }
+  .ter-banner p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+  .ter-banner .btn-cta {
+    background: var(--green);
+    color: var(--black);
+    font-size: 0.8rem;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    display: inline-block;
+    transition: background 0.15s;
+  }
+  .ter-banner .btn-cta:hover { background: #6fa020; color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 20px 24px;
+    font-size: 0.75rem;
+  }
+  footer a { color: var(--green); text-decoration: none; }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .intent-grid { grid-template-columns: repeat(2, 1fr); }
+    .header-tagline { display: none; }
+    .filters-bar { flex-direction: column; align-items: stretch; }
+    .results-count { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div>
+        <div class="logo-main">Filière <span>Vélo</span> HDF</div>
+        <div class="logo-sub">Hauts-de-France · 2026</div>
+      </div>
+    </div>
+    <div class="header-tagline">Le vélo n'est pas né ici. Il y renaît.</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kicker">Annuaire régional · 262 acteurs référencés</div>
+  <h1>Trouvez <em>le bon acteur</em><br>à côté de chez vous</h1>
+  <p class="hero-sub">Magasins, réparateurs, loueurs, fabricants, associations&nbsp;: tout l'écosystème vélo des Hauts-de-France en un seul endroit.</p>
+</section>
+
+<!-- INTENT SELECTOR -->
+<section class="intent-section">
+  <h2>Que cherchez-vous&nbsp;?</h2>
+  <div class="intent-grid">
+    <button class="intent-btn active" data-intent="equiper" onclick="setIntent('equiper', this)">
+      <span class="icon">🛒</span>
+      <span class="label">M'équiper</span>
+      <span class="desc">Acheter un vélo neuf ou d'occasion</span>
+    </button>
+    <button class="intent-btn" data-intent="reparer" onclick="setIntent('reparer', this)">
+      <span class="icon">🔧</span>
+      <span class="label">Réparer</span>
+      <span class="desc">Ateliers, réparation participative</span>
+    </button>
+    <button class="intent-btn" data-intent="vacances" onclick="setIntent('vacances', this)">
+      <span class="icon">🗺️</span>
+      <span class="label">Partir en vacances</span>
+      <span class="desc">Location, itinéraires, tourisme vélo</span>
+    </button>
+    <button class="intent-btn" data-intent="apprendre" onclick="setIntent('apprendre', this)">
+      <span class="icon">🎓</span>
+      <span class="label">Apprendre</span>
+      <span class="desc">Cours, formations, permis vélo</span>
+    </button>
+    <button class="intent-btn" data-intent="fabriquer" onclick="setIntent('fabriquer', this)">
+      <span class="icon">🏭</span>
+      <span class="label">Fabrique locale</span>
+      <span class="desc">Fabricants, savoir-faire régional</span>
+    </button>
+    <button class="intent-btn" data-intent="tout" onclick="setIntent('tout', this)">
+      <span class="icon">🔍</span>
+      <span class="label">Tous les acteurs</span>
+      <span class="desc">Explorer l'annuaire complet</span>
+    </button>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="main-content">
+
+  <!-- INTENT: EQUIPER -->
+  <div id="section-equiper">
+    <div class="section-title">M'<span>équiper</span></div>
+    <p class="section-sub">Magasins de vélo, artisans, vente d'occasion — trouvez votre vélo idéal en Hauts-de-France.</p>
+
+    <div class="featured-banner">
+      <span class="badge">⭐ À la une</span>
+      <p>Deux acteurs qui font la richesse du territoire&nbsp;: <strong>La Fraise Cycles</strong> fabrique des cadres sur mesure à Roubaix, <strong>Vera Cycling</strong> habille la culture vélo locale avec ses gapettes Made in HDF.</p>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-label">Département</span>
+      <select class="filter-select" id="dept-equiper" onchange="filterCards('equiper')">
+        <option value="">Tous</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-equiper" placeholder="Rechercher une ville, un nom…" oninput="filterCards('equiper')">
+      <span class="results-count" id="count-equiper"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-equiper"></div>
+  </div>
+
+  <!-- INTENT: REPARER -->
+  <div id="section-reparer" class="hidden">
+    <div class="section-title"><span>Réparer</span> son vélo</div>
+    <p class="section-sub">Ateliers participatifs, associations, professionnels — réparez vous-même ou faites appel à un spécialiste.</p>
+
+    <div class="info-block green">
+      <h3>💡 Ateliers participatifs : réparez vous-même !</h3>
+      <p>Des dizaines d'associations proposent des ateliers où vous apprenez à réparer votre propre vélo avec l'aide de bénévoles et d'outils mis à disposition. Souvent pour quelques euros seulement.</p>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-label">Département</span>
+      <select class="filter-select" id="dept-reparer" onchange="filterCards('reparer')">
+        <option value="">Tous</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-reparer" placeholder="Rechercher une ville, un nom…" oninput="filterCards('reparer')">
+      <span class="results-count" id="count-reparer"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-reparer"></div>
+  </div>
+
+  <!-- INTENT: VACANCES -->
+  <div id="section-vacances" class="hidden">
+    <div class="section-title">Partir en <span>vacances à vélo</span></div>
+    <p class="section-sub">Louez un vélo, préparez votre itinéraire et embarquez sur votre TER.</p>
+
+    <div class="events-block">
+      <h3>🚂 Vélo + TER : le combo parfait</h3>
+      <p>Emportez votre vélo à bord des TER Hauts-de-France gratuitement. Partez d'une gare, explorez la région, revenez quand vous voulez.</p>
+      <a href="https://www.ter.sncf.com/hauts-de-france/services-contacts/services/embarquer-votre-velo-bord" target="_blank" class="btn-cta">Infos vélo en TER →</a>
+    </div>
+
+    <div class="info-block">
+      <h3>🗺️ Itinéraires & tourisme vélo</h3>
+      <p>Découvrez les véloroutes des Hauts-de-France : Vélomaritime, la Scandibérique, la Véloscénie et bien d'autres.</p>
+      <div class="info-links">
+        <a href="https://www.francevelotourisme.com/accueil-velo" target="_blank" class="info-link-pill">France Vélo Tourisme</a>
+        <a href="https://droitauvelo.org/Ou-louer-un-velo-dans-le-Nord-et-dans-le-Pas-de-Calais" target="_blank" class="info-link-pill">Location Nord & 62</a>
+        <a href="https://www.dunkerque-tourisme.fr/decouvrir/destination-velo/louer-un-velo/" target="_blank" class="info-link-pill">Louer à Dunkerque</a>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-label">Département</span>
+      <select class="filter-select" id="dept-vacances" onchange="filterCards('vacances')">
+        <option value="">Tous</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-vacances" placeholder="Rechercher une ville, un secteur…" oninput="filterCards('vacances')">
+      <span class="results-count" id="count-vacances"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-vacances"></div>
+  </div>
+
+  <!-- INTENT: APPRENDRE -->
+  <div id="section-apprendre" class="hidden">
+    <div class="section-title"><span>Apprendre</span> à faire du vélo</div>
+    <p class="section-sub">Cours, formations, ateliers pédagogiques pour tous les niveaux et tous les âges.</p>
+
+    <div class="events-block">
+      <h3>📅 Calendrier des événements locaux</h3>
+      <p>Sorties, ateliers, animations vélo partout en Hauts-de-France — consultez l'agenda complet.</p>
+      <a href="https://wind-rhodium-dc5.notion.site/18f1d74b98228227a094016e33e0d336?v=af71d74b98228208ac4388e50dcb59c8&pvs=74" target="_blank" class="btn-cta">Voir le calendrier →</a>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-label">Département</span>
+      <select class="filter-select" id="dept-apprendre" onchange="filterCards('apprendre')">
+        <option value="">Tous</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-apprendre" placeholder="Rechercher une ville, un nom…" oninput="filterCards('apprendre')">
+      <span class="results-count" id="count-apprendre"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-apprendre"></div>
+  </div>
+
+  <!-- INTENT: FABRIQUER -->
+  <div id="section-fabriquer" class="hidden">
+    <div class="section-title">Fabrique <span>locale</span></div>
+    <p class="section-sub">Des fabricants qui prouvent que le vélo renaît ici. Innovation, artisanat, industrie — tout ça, en Hauts-de-France.</p>
+
+    <div class="featured-banner">
+      <span class="badge">Made in HDF</span>
+      <p>Des cadres en bambou à Douai (HELBOO), des composants de transmission à Sissonne (Spécialités T.A), des vélos sur mesure à Roubaix (La Fraise Cycles)… La filière productive est là.</p>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-label">Département</span>
+      <select class="filter-select" id="dept-fabriquer" onchange="filterCards('fabriquer')">
+        <option value="">Tous</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-fabriquer" placeholder="Rechercher un fabricant…" oninput="filterCards('fabriquer')">
+      <span class="results-count" id="count-fabriquer"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-fabriquer"></div>
+  </div>
+
+  <!-- INTENT: TOUT -->
+  <div id="section-tout" class="hidden">
+    <div class="section-title">Tous les <span>acteurs</span></div>
+    <p class="section-sub">262 structures référencées dans les 5 départements des Hauts-de-France.</p>
+
+    <div class="filters-bar">
+      <span class="filter-label">Catégorie</span>
+      <select class="filter-select" id="type-tout" onchange="filterCards('tout')">
+        <option value="">Toutes</option>
+        <option value="Magasin / Commerce vélo">Magasins</option>
+        <option value="Aide à la réparation">Aide réparation</option>
+        <option value="Réparation / Atelier">Ateliers pro</option>
+        <option value="Location vélo">Location</option>
+        <option value="Fabricant">Fabricants</option>
+        <option value="Formation / EPV">Formation</option>
+        <option value="Association usagers">Associations</option>
+        <option value="Recycleur / Réemploi">Recycleurs</option>
+        <option value="Conseil / Accompagnement mobilité">Conseil mobilité</option>
+        <option value="Stationnement vélo / Équipementier">Équipementiers</option>
+        <option value="Cluster / Accompagnement filière">Clusters</option>
+      </select>
+      <select class="filter-select" id="dept-tout" onchange="filterCards('tout')">
+        <option value="">Tous dép.</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-tout" placeholder="Rechercher un acteur, une ville…" oninput="filterCards('tout')">
+      <span class="results-count" id="count-tout"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-tout"></div>
+  </div>
+
+</main>
+
+<!-- TER BANNER -->
+<section class="ter-banner">
+  <div class="ter-inner">
+    <div class="ter-kicker">Campagne régionale · TER Hauts-de-France</div>
+    <h2>Le vélo n'est pas né<br>en Hauts-de-France.<br><em>Il y renaît.</em></h2>
+    <p>Fabricants, artisans, ateliers, associations&nbsp;: une filière vivante, non délocalisable, ancrée dans les 5 départements. Montez dans le train. Explorez la région à vélo.</p>
+    <a href="https://www.ter.sncf.com/hauts-de-france/services-contacts/services/embarquer-votre-velo-bord" target="_blank" class="btn-cta">Vélo à bord du TER →</a>
+  </div>
+</section>
+
+<footer>
+  Annuaire filière vélo Hauts-de-France 2026 · Données ADAV & Cerema · Produit par <a href="https://2raventure.com" target="_blank">2R Aventure</a>
+</footer>
+
+<script>
+// ============================================================
+// DATA — extracted from Annuaire_filiere_velo_HDF_2026_v3.xlsx
+// ============================================================
+const actors = [
+  // FABRICANTS (highlighted)
+  { name: "La Fraise Cycles", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "117 Rue Montgolfier, 59100 Roubaix", phone: "06 38 15 65 85", email: "andreas@lafraisecycles.com", url: "", desc: "Fabrication artisanale de vélos sur mesure. Cours et formation initiale du métier d'artisan cadreur. Savoir-faire rare, ancré à Roubaix.", featured: true },
+  { name: "Vera Cycling", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "Roubaix", phone: "", email: "", url: "https://veracycling.fr", desc: "Fabrique des gapettes de cycliste Made in Hauts-de-France. Habille la charte du Vélodrome de Roubaix. Culture vélo locale incarnée.", featured: true },
+  { name: "O2feel", type: "Fabricant", city: "Wambrechies", dept: "Nord (59)", address: "137 All. de l'Ecopark, 59118 Wambrechies", phone: "+33 3 28 04 44 07", email: "contact@o2feel.com", url: "", desc: "Concepteur et assembleur de VAE en France. Unité d'assemblage dans la métropole lilloise, technologie et design uniques.", featured: false },
+  { name: "HELBOO", type: "Fabricant", city: "Douai", dept: "Nord (59)", address: "764 Bd Lahure, 59500 Douai", phone: "+33666359094", email: "", url: "", desc: "Fabrique des vélos à assistance électrique en bambou et des casques en bambou. 3 médailles au concours l'Épine 2023.", featured: false },
+  { name: "Origine Cycles", type: "Fabricant", city: "Rouvignies", dept: "Nord (59)", address: "550 Rue Marc Jodot, 59220 Rouvignies", phone: "03 27 88 10 10", email: "contact@origine-cycles.com", url: "", desc: "Montage à la carte de vélos sur mesure, à la main, par un technicien qualifié. 100% Made in Hauts-de-France.", featured: false },
+  { name: "Vebo", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "2 rue Nain, 59100 Roubaix", phone: "", email: "support@vebo.eco", url: "https://www.vebo.eco/", desc: "Transforme votre vélo traditionnel en vélo électrique en quelques secondes. 30 à 40 km d'autonomie. Accessible et réparable.", featured: false },
+  { name: "BB — Bicyclette en Bois", type: "Fabricant", city: "Hellemmes", dept: "Nord (59)", address: "3 rue Charles Saint Venant, 59260 Hellemmes", phone: "", email: "guillaume.dumont@bicycletteenbois.fr", url: "https://www.bicycletteenbois.fr/", desc: "Vélo du quotidien avec cadre et fourche en bois : empreinte carbone faible, esthétique différenciante, plus-value sociale.", featured: false },
+  { name: "Spécialités T.A", type: "Fabricant", city: "Sissonne", dept: "Aisne (02)", address: "41 bis rue de Laon, 02150 Sissonne", phone: "+33 (0)3 23 21 60 35", email: "france@specialites-ta.com", url: "https://specialites-ta.com/", desc: "Équipementier français du cycle installé à Sissonne. Fabrique des plateaux et pédaliers en aluminium pour les meilleurs coureurs.", featured: false },
+  { name: "FAVI", type: "Fabricant", city: "Hallencourt", dept: "Somme (80)", address: "14 rue Louis Deneux, 80490 Hallencourt", phone: "07.76.72.42.43", email: "favi@favi.com", url: "", desc: "Participe à façonner la mobilité durable. Collaboration avec des entreprises innovantes du secteur des mobilités douces.", featured: false },
+  { name: "Valéo – New Mobility Center", type: "Fabricant", city: "Amiens", dept: "Somme (80)", address: "79 Rue de Poulainville, 80080 Amiens", phone: "", email: "", url: "https://www.valeo.com/fr/le-systeme-valeo-cyclee-pour-velo-electrique/", desc: "Leader en électrification. Le système Cyclee apporte l'assistance électrique à tout type de vélo. Innovation industrielle régionale.", featured: false },
+  { name: "Kaméléon Cycles", type: "Fabricant", city: "Boves", dept: "Somme (80)", address: "4 rue des Indes Noires, 80440 Boves", phone: "", email: "ben@kameleoncycles.com", url: "", desc: "Vélos artisanaux personnalisés, œuvres d'art qui reflètent passion et savoir-faire. \"On réalise tes rêves les plus fous.\"", featured: false },
+  { name: "R A R Roues Artisanales", type: "Fabricant", city: "Maubeuge", dept: "Nord (59)", address: "264 rue de la Liberté, 59600 Maubeuge", phone: "", email: "adrien@roues-rar.fr", url: "https://www.roues-rar.fr/", desc: "Spécialistes de la roue artisanale montée à la main et personnalisable. Moyeux maison fabriqués dans le Nord.", featured: false },
+  { name: "Wap", type: "Fabricant", city: "Lille", dept: "Nord (59)", address: "80 rue Jeanne d'Arc, 59000 Lille", phone: "09 81 91 80 95", email: "contact@lesveloswap.fr", url: "https://lesveloswap.fr/", desc: "Transforme des vélos en vélos électriques, reconditionne des batteries, vente de VAE. Économie circulaire locale.", featured: false },
+  { name: "MyLuluBike", type: "Fabricant", city: "Orry La Ville", dept: "Oise (60)", address: "13 rue de la Chapelle, 60560 Orry La Ville", phone: "+33 6 65 61 01 39", email: "guillaume.lurois@mylulubike.com", url: "", desc: "Vélo pliant ultra-compact adapté à la ville et au transport multimodal. Innovation et modularité pour les cyclistes urbains.", featured: false },
+  // MAGASINS
+  { name: "Bakfiets-pk", type: "Magasin / Commerce vélo", city: "Lille", dept: "Nord (59)", address: "Rue de la vignette, 59000 Lille", phone: "06 18 11 74 69", email: "lyonbakfiets@gmail.com", url: "http://bakfiets-pk.com", desc: "Vente de vélos neufs et d'occasion : triporteurs, biporteurs, vélos cargos, hollandais, tandems, perles rares.", featured: false },
+  { name: "Le Hollandais vélo", type: "Magasin / Commerce vélo", city: "Lille", dept: "Nord (59)", address: "24 rue de la Barre, 59000 Lille", phone: "07 85 82 77 34", email: "lehollandaisvelo@gmail.com", url: "https://www.lehollandaisvelo.fr/", desc: "Vente et réparation de vélos du mardi au samedi de 11h à 19h. Spécialiste vélo urbain et d'occasion.", featured: false },
+  { name: "Atelier Babet", type: "Magasin / Commerce vélo", city: "Lambersart", dept: "Nord (59)", address: "368 Avenue de Dunkerque, 59130 Lambersart", phone: "+33 3 20 37 81 53", email: "", url: "https://www.atelier-babet.fr/", desc: "Révision et réparation de cycles, montage à la carte, café et vente d'accessoires.", featured: false },
+  { name: "Cycling", type: "Magasin / Commerce vélo", city: "Hénin-Beaumont", dept: "Pas-de-Calais (62)", address: "Avenue du Bord des Eaux, 62110 Hénin-Beaumont", phone: "0366980700", email: "", url: "https://www.cycling.fr/", desc: "Vente et réparation de vélo. Réseau de magasins spécialisés.", featured: false },
+  { name: "Ovelo Lille", type: "Magasin / Commerce vélo", city: "Villeneuve-d'Ascq", dept: "Nord (59)", address: "32 avenue de l'Avenir, 59650 Villeneuve-d'Ascq", phone: "03 74 09 91 21", email: "lille@ovelo.fr", url: "https://www.ovelo.fr/fr/content/64-la-boutique-du-velo-electrique-lille", desc: "Spécialiste VAE. Vente et réparation de vélos à assistance électrique.", featured: false },
+  { name: "La Cyclerie Roubaisienne", type: "Magasin / Commerce vélo", city: "Roubaix", dept: "Nord (59)", address: "17 rue du Vielle Abreuvoir, 59100 Roubaix", phone: "06 27 67 27 42", email: "contact@lacyclerie.org", url: "https://www.facebook.com/people/La-Cyclerie-Roubaisienne/61579938291090/", desc: "Vente de vélos d'occasion. Acteur de la seconde vie du vélo à Roubaix, dans le réseau associatif local.", featured: true },
+  { name: "Atelier La Rustine", type: "Magasin / Commerce vélo", city: "Tourcoing", dept: "Nord (59)", address: "27 rue de Lille, 59200 Tourcoing", phone: "", email: "", url: "https://www.atelierlarustine.com", desc: "Réparation et vente de VAE neufs et vélos d'occasion. Spécialiste réparation cycles à Tourcoing.", featured: false },
+  { name: "Reine et Biclou", type: "Magasin / Commerce vélo", city: "Valenciennes", dept: "Nord (59)", address: "49 rue de Mons, 59300 Valenciennes", phone: "", email: "contact@reineetbiclou.fr", url: "http://reineetbiclou.fr/", desc: "Vente de vélos urbains et semi-urbains, matériel et accessoires. Réparation de tout type de vélo.", featured: false },
+  { name: "Leon Cycle", type: "Magasin / Commerce vélo", city: "Lille", dept: "Nord (59)", address: "12 rue de la vielle comédie, 59000 Lille", phone: "03 20 43 21 47", email: "", url: "https://www.leoncycle.fr/", desc: "Spécialiste vente et réparation de vélos à assistance électrique.", featured: false },
+  { name: "Cycl'Aventures", type: "Magasin / Commerce vélo", city: "Cucq", dept: "Pas-de-Calais (62)", address: "20 Avenue de l'Aéroport, 62780 Cucq", phone: "03.91.89.52.97", email: "cyclaventures@gmail.com", url: "https://cyclaventures.com/", desc: "Vente et réparation de vélo. Idéalement situé pour les aventuriers du littoral.", featured: false },
+  { name: "My Vélo Bondues", type: "Magasin / Commerce vélo", city: "Bondues", dept: "Nord (59)", address: "4 rue des drapiers, 59910 Bondues", phone: "+33 3 74 09 93 05", email: "bondues@my-velo.fr", url: "https://my-velo.fr", desc: "Vente et réparation de vélos. Magasin spécialisé dans la métropole lilloise.", featured: false },
+  { name: "Roule Nordiste", type: "Magasin / Commerce vélo", city: "Hellemmes", dept: "Nord (59)", address: "264 rue Roger Salengro, 59260 Hellemmes", phone: "06 35 10 79 98", email: "pauline@roule-nordiste.fr", url: "https://www.roule-nordiste.fr/", desc: "Réparation de vélo. Spécialiste local engagé dans la seconde vie des cycles.", featured: false },
+  { name: "Absolbike Arras", type: "Magasin / Commerce vélo", city: "Arras", dept: "Pas-de-Calais (62)", address: "1 rue Léon Foucault, 62000 Arras", phone: "03.74.39.19.39", email: "arras@absolubike.fr", url: "https://www.absolubike.fr/", desc: "Vente et réparation de vélo. Spécialiste cycle à Arras.", featured: false },
+  { name: "Giant Arras", type: "Magasin / Commerce vélo", city: "Arras", dept: "Pas-de-Calais (62)", address: "2 rue Ampère, 62000 Arras", phone: "", email: "", url: "https://www.giant-arras.fr/fr", desc: "Vente et réparation de vélos. Revendeur officiel Giant.", featured: false },
+  { name: "Veteix", type: "Magasin / Commerce vélo", city: "Compiègne", dept: "Oise (60)", address: "8ter rue de Clermont, 60200 Compiègne", phone: "+33 3 44 83 44 83", email: "info@veteix.fr", url: "https://www.veteix.fr", desc: "Vente, réparation et location de vélos à Compiègne.", featured: false },
+  { name: "La Bicyclette", type: "Magasin / Commerce vélo", city: "Senlis", dept: "Oise (60)", address: "52 avenue du Général de Gaulle, 60300 Senlis", phone: "+33 3 44 53 68 20", email: "", url: "www.la-bicyclette.com", desc: "Vente et réparation de vélos à Senlis.", featured: false },
+  { name: "Cycles Baie", type: "Magasin / Commerce vélo", city: "Rue", dept: "Somme (80)", address: "33 Route de Crotoy, 80120 Rue", phone: "03 22 25 65 45", email: "cyclesbaie@gmail.com", url: "https://www.facebook.com/cyclesbaie.fr/", desc: "Vente, réparation et location de vélos en Baie de Somme.", featured: false },
+  { name: "En Roue Libre", type: "Magasin / Commerce vélo", city: "Loos", dept: "Nord (59)", address: "Metalunair, 4 rue Jules Ferry, 59120 Loos", phone: "07 81 93 31 63", email: "contactenrouelibrelille@gmail.com", url: "https://www.enrouelibrelille-59.com/", desc: "Réparation de vieux vélos, vente de vélos d'occasion. Économie circulaire locale.", featured: false },
+  // REPARATION
+  { name: "Busabiclou", type: "Aide à la réparation", city: "Roubaix", dept: "Nord (59)", address: "17 rue du Vielle Abreuvoir, 59100 Roubaix", phone: "", email: "", url: "www.busabiclou.org", desc: "Aide à la réparation pas à pas. Réglages gratuits, seules les pièces sont payantes. Adhésion 10€/an valable 365 jours. Sans RDV.", featured: false },
+  { name: "Les Mains dans le Guidon (réseau)", type: "Aide à la réparation", city: "Lille", dept: "Nord (59)", address: "Lomme, Hem, Wazemmes, Saint-Maurice", phone: "", email: "", url: "http://www.lesmainsdansleguidon.fr/", desc: "Réseau de cafés-ateliers de réparation participative. Ateliers autoréparation enfant/parent les mercredis et samedis. 15€/séance.", featured: false },
+  { name: "Recyclerie Sportive", type: "Recycleur / Réemploi", city: "Roubaix", dept: "Nord (59)", address: "4 rue de Lannoy, 59100 Roubaix", phone: "07 65 64 46 85", email: "roubaix@recyclerie-sportive.org", url: "https://recyclerie-sportive.org/", desc: "Atelier de co-réparation : apprenez à réparer votre vélo avec des bénévoles et des pièces à petits prix. Cotisation 15–35€/an.", featured: false },
+  { name: "ReCycle-Moi", type: "Recycleur / Réemploi", city: "Roubaix", dept: "Nord (59)", address: "17 rue du Nouveau Monde, 59100 Roubaix", phone: "", email: "", url: "https://www.recyclemoi.org/accueil/", desc: "Donnez votre vélo à l'association. Il sera réparé puis remis en circulation pour collectivités, associations et particuliers.", featured: false },
+  { name: "La Cyclerie Roubaisienne", type: "Aide à la réparation", city: "Roubaix", dept: "Nord (59)", address: "17 rue du Vielle Abreuvoir, 59100 Roubaix", phone: "06 27 67 27 42", email: "contact@lacyclerie.org", url: "https://www.facebook.com/people/La-Cyclerie-Roubaisienne/61579938291090/", desc: "Vente de vélos d'occasion et aide à la réparation. Ancré dans le quartier du Vieux Marché de Roubaix.", featured: true },
+  { name: "Les Jantes du Nord", type: "Aide à la réparation", city: "Lille", dept: "Nord (59)", address: "41 rue Eugène Jacquet, 59000 Lille", phone: "", email: "", url: "http://www.lesjantesdunord.org/", desc: "Vente de vélos d'occasion. Atelier d'aide à la réparation : vous apprenez à réparer vous-même avec l'aide de bénévoles.", featured: false },
+  { name: "Atelier Bicyclethique", type: "Aide à la réparation", city: "Halluin", dept: "Nord (59)", address: "35 rue Hector Berlioz, 59250 Halluin", phone: "", email: "", url: "https://droitauvelo.org/Halluin-Atelier-Bicyclethique", desc: "Atelier d'aide à la réparation. Prise de RDV obligatoire par email.", featured: false },
+  { name: "Atelier Roues Libres", type: "Aide à la réparation", city: "Tourcoing", dept: "Nord (59)", address: "7 rue des Coulons, 59200 Tourcoing", phone: "", email: "", url: "https://droitauvelo.org/Tourcoing-Roues-Libres", desc: "Atelier d'auto-réparation animé par des bénévoles à Tourcoing.", featured: false },
+  { name: "Maubeuge atelier vélo ADAV", type: "Aide à la réparation", city: "Maubeuge", dept: "Nord (59)", address: "61 rue Jeanne d'Arc, 59600 Maubeuge", phone: "", email: "", url: "https://droitauvelo.org/Maubeuge-atelier-velo-participatif-et-solidaire-de-Droit-au-velo-1117", desc: "Atelier vélo participatif et solidaire. Bénévoles pour aider à réparer/entretenir votre vélo. Outillage, pièces d'occasion à prix libre.", featured: false },
+  { name: "Bicycl'Up", type: "Aide à la réparation", city: "Lomme", dept: "Nord (59)", address: "183 rue Anatole France, 59160 Lomme", phone: "", email: "", url: "https://www.facebook.com/bicyclup59", desc: "Atelier associatif de réparation, autoréparation et valorisation de cycles, animé par des bénévoles.", featured: false },
+  { name: "Cyclo-atelier Boulogne", type: "Aide à la réparation", city: "Boulogne-sur-Mer", dept: "Pas-de-Calais (62)", address: "Boulevard Chanzy, 62200 Boulogne-sur-Mer", phone: "", email: "", url: "https://cycleco-boulogne-sur-mer.fr/eco-atelier/", desc: "Atelier participatif. Adhésion 10€/an, espace et outils à disposition pour réparer/entretenir avec les conseils de l'équipe.", featured: false },
+  { name: "Au5V — Ateliers Oise", type: "Aide à la réparation", city: "Creil", dept: "Oise (60)", address: "41 Place du Général de Gaulle, 60100 Creil", phone: "06 29 43 71 31", email: "contact@au5v.fr", url: "https://www.au5v.fr/", desc: "Association des usagers du vélo de l'Oise. Ateliers d'autoréparation à Clermont, Lamorlaye, Pont-Sainte-Maxence, Senlis.", featured: false },
+  { name: "L'Île aux Cyclos", type: "Aide à la réparation", city: "Amiens", dept: "Somme (80)", address: "325 rue de verdun, 80000 Amiens", phone: "", email: "", url: "https://www.facebook.com/IleauxCyclosAmiens/", desc: "Atelier bénévole d'auto-réparation de vélos à Amiens. Outils et conseils disponibles.", featured: false },
+  { name: "Atelier Vélo El'Cagette", type: "Aide à la réparation", city: "Roubaix", dept: "Nord (59)", address: "78 rue Descartes, 59100 Roubaix", phone: "", email: "", url: "https://elcagette-roubaix.org/", desc: "Atelier de réparation de vélo à Roubaix, dans la recyclerie-épicerie solidaire El'Cagette.", featured: false },
+  // LOCATION
+  { name: "Cycling Tour Company", type: "Location vélo", city: "Lille", dept: "Nord (59)", address: "4 rue du Professeur Langevin, 59000 Lille", phone: "07.72.39.52.46", email: "", url: "https://www.cyclingtourcompany.com/location-velo-particulier", desc: "Location de vélo à la journée. Organisation d'événements team building et séminaires à vélo.", featured: false },
+  { name: "Belle Bicyclette", type: "Location vélo", city: "Bailleul", dept: "Nord (59)", address: "9 Dievenstraete, 59270 Bailleul", phone: "+33 7 88 66 96 35", email: "bellebicyclette@gmail.com", url: "https://www.bellebicyclette.fr/", desc: "Location de vélos à la journée et demi-journée. VAE disponibles. Livraison/récupération en gare de Bailleul possible.", featured: false },
+  { name: "La Station du Vélo 59", type: "Location vélo", city: "Dunkerque", dept: "Nord (59)", address: "18 impasse Derecker, 59140 Dunkerque", phone: "+336 32 42 07 63", email: "contact@station-velo-59.fr", url: "https://www.station-velo-59.fr", desc: "Location à partir de 15€ la demi-journée. Vélos avec ou sans assistance électrique.", featured: false },
+  { name: "Location vélo Dunkerque", type: "Location vélo", city: "Dunkerque", dept: "Nord (59)", address: "40 Quai de Leith, 59140 Dunkerque", phone: "06 59 34 63 53", email: "contact@velo-dunkerque.fr", url: "https://www.location-velo-dunkerque.fr/boutique/", desc: "Location de vélo à partir de 15€ la demi-journée. Vélos et VTT avec ou sans assistance électrique. Livraison possible.", featured: false },
+  { name: "Les Baroudeurs", type: "Location vélo", city: "Le Portel", dept: "Pas-de-Calais (62)", address: "29 boulevard Pasteur, 62480 Le Portel", phone: "06 82 30 14 90", email: "", url: "https://www.les-baroudeurs.fr/", desc: "Location de VTC et VTT à assistance électrique. 1h à 10€, 1/2 journée à 29€. Côte d'Opale.", featured: false },
+  { name: "2 Caps à Vélo", type: "Location vélo", city: "Sangatte", dept: "Pas-de-Calais (62)", address: "281 rue Rolls, 62231 Sangatte", phone: "+33 6 84 84 25 91", email: "", url: "https://www.2capsavelo.fr/fr", desc: "Location de VAE à la journée ou demi-journée, avec ou sans accompagnant. Côte d'Opale.", featured: false },
+  { name: "Chez Jules", type: "Location vélo", city: "Ambleteuse", dept: "Pas-de-Calais (62)", address: "2 Rue Jeanne d'Arc, 62164 Ambleteuse", phone: "06.27.49.28.40", email: "contact@gites-ambleteuse.fr", url: "https://gites-ambleteuse.fr/location-de-velos-electriques-a-ambleteuse-cote-d-opale/", desc: "Location VAE. Demi-journée 20€, journée 30€. Sur la Côte d'Opale.", featured: false },
+  { name: "Eco-Vélo Dunkerque", type: "Location vélo", city: "Dunkerque", dept: "Nord (59)", address: "5 place de la gare, 59140 Dunkerque", phone: "+33 3 28 59 00 78", email: "contact@dkbus.com", url: "https://www.dkbus.com/article.php?id=3669", desc: "Prêt gratuit d'un VAE pendant 30 jours par la Communauté Urbaine de Dunkerque et DK'BUS.", featured: false },
+  { name: "V'électric Arras (Artis)", type: "Location vélo", city: "Arras", dept: "Pas-de-Calais (62)", address: "1 Place du Maréchal Foch, 62000 Arras", phone: "0 800 730 488", email: "mobilite-artis@keolis.com", url: "https://www.bus-artis.fr/velectric-le-velo-artis/", desc: "Location longue durée VAE (3, 9 ou 12 mois). Tarif 8 à 15€/mois. 580 VAE, 4 cargos, triporteurs.", featured: false },
+  { name: "Biklou", type: "Location vélo", city: "Godewaersvelde", dept: "Nord (59)", address: "114 place verte, 59270 Godewaersvelde", phone: "06 82 00 52 24", email: "", url: "https://www.bikloubike.com/", desc: "Location de vélo pour particuliers, groupes et entreprises. VAE, vélo classique, accessoires enfants. Paysages des Monts de Flandre.", featured: false },
+  { name: "Location Garage St Val", type: "Location vélo", city: "Saint-Valéry-sur-Somme", dept: "Somme (80)", address: "208 Route d'Abbeville, 80230 Saint-Valéry-sur-Somme", phone: "+33 3 22 60 85 83", email: "garage_destval@orange.fr", url: "https://www.somme-tourisme.com/location-de-velos-garage-st-val/saint-valery-sur-somme/ascpic080v5080q3", desc: "Location vélos adultes/junior, remorques, vélos suiveurs, 4 VAE. Dépannage/assistance gratuit. Baie de Somme.", featured: false },
+  { name: "Cycles Baie (location)", type: "Location vélo", city: "Rue", dept: "Somme (80)", address: "33 Route de Crotoy, 80120 Rue", phone: "03 22 25 65 45", email: "cyclesbaie@gmail.com", url: "https://www.facebook.com/cyclesbaie.fr/", desc: "Location de vélo en Baie de Somme. Idéal pour le tourisme à vélo dans la Baie.", featured: false },
+  { name: "Office de Tourisme Saint-Omer", type: "Location vélo", city: "Saint-Omer", dept: "Pas-de-Calais (62)", address: "7 Place Victor Hugo, 62500 Saint-Omer", phone: "+33 3 21 98 08 51", email: "", url: "https://www.tourisme-saintomer.com/offres/location-de-velos-a-assistance-electrique-saint-omer-fr-4183591/", desc: "Location de VAE au départ de l'Office de Tourisme de Saint-Omer.", featured: false },
+  { name: "Buscyclette Amiens", type: "Location vélo", city: "Amiens", dept: "Somme (80)", address: "47 Place Alphonse Fiquet, 80000 Amiens", phone: "09 70 82 07 22", email: "", url: "https://www.ametis.fr/le-service-velos-buscyclette/", desc: "Location de vélo courte et longue durée : 1 journée à 1 an. Service Ametis.", featured: false },
+  // FORMATION
+  { name: "MCF Lille — École de vélo", type: "Formation / EPV", city: "Lille", dept: "Nord (59)", address: "4 rue du Professeur Langevin, 59000 Lille", phone: "06 21 55 84 03", email: "contact@ecolemcflille.com", url: "https://www.ecolemcflille.com", desc: "Moniteurs Cyclistes Français Lille. Cours, stages, animations et formations par moniteurs diplômés d'état. Apprendre à faire du vélo, rouler en ville, VTT, freestyle.", featured: false },
+  { name: "ADAV — Association Droit au Vélo", type: "Formation / EPV", city: "Lille", dept: "Nord (59)", address: "5 rue Jules de Vicq, 59800 Lille", phone: "03 20 86 17 25", email: "info@droitauvelo.org", url: "https://droitauvelo.org", desc: "Fondée en 1982. Promotion et facilitation des mobilités actives. Formation, accompagnement, ateliers partout en région.", featured: false },
+  { name: "Bobebike", type: "Formation / EPV", city: "Chantilly", dept: "Oise (60)", address: "8 rue de Joinville, 60500 Chantilly", phone: "+33 6 03 44 89 73", email: "", url: "www.bobebike.com", desc: "Vente, réparation, location et formation vélo à Chantilly. Polyvalent et accessible.", featured: false },
+  { name: "Oisocycle", type: "Formation / EPV", city: "Lamorlaye", dept: "Oise (60)", address: "Lamorlaye", phone: "", email: "", url: "https://www.oisocycle.fr", desc: "Formation et éducation au vélo dans l'Oise.", featured: false },
+  { name: "Peps Trike Écomobilité", type: "Formation / EPV", city: "Coudekerque-Branche", dept: "Nord (59)", address: "Coudekerque-Branche", phone: "", email: "", url: "www.peps-trike.fr/accueil/Animations/ecole-de-v-lo/", desc: "École de vélo, animations écomobilité à Coudekerque-Branche.", featured: false },
+  // ASSOCIATIONS
+  { name: "Droit au Vélo – ADAV", type: "Association usagers", city: "Lille", dept: "Nord (59)", address: "5 rue Jules de Vicq, 59800 Lille", phone: "03 20 86 17 25", email: "info@droitauvelo.org", url: "https://droitauvelo.org", desc: "Créée en 1982. Promotion des mobilités actives, gestion d'un réseau d'ateliers solidaires, plaidoyer collectivités.", featured: false },
+  { name: "AU5V", type: "Association usagers", city: "Creil", dept: "Oise (60)", address: "41 Place du Général de Gaulle, 60100 Creil", phone: "06 29 43 71 31", email: "contact@au5v.fr", url: "https://www.velooise.fr/", desc: "Association des usagers du vélo et voies vertes de l'Oise. Pratique utilitaire et de loisirs, modes doux.", featured: false },
+  { name: "Veloxygène — Atelier réparations", type: "Aide à la réparation", city: "Amiens", dept: "Somme (80)", address: "60 Square Friant les Quatre Chênes, 80000 Amiens", phone: "0624154377", email: "guillaume.bellard@veloxygene-somme.fr", url: "https://www.veloxygene-somme.fr/", desc: "Atelier petite réparation et identification Bicycode certains samedis. Renseignez-vous auprès de Veloxygène.", featured: false },
+  // CONSEIL / MOBILITE
+  { name: "Aktivmobiliti", type: "Conseil / Accompagnement mobilité", city: "Grande-Synthe", dept: "Nord (59)", address: "1 rue Rigaud – Espace Desrumaux, 59760 Grande-Synthe", phone: "06 28 13 18 57", email: "sebastien.torro-tokodi@aktivmobiliti.fr", url: "https://aktivmobiliti.fr", desc: "Accompagne tous les projets visant à réduire l'usage de la voiture individuelle. Hébergé par Tilt, coopérative de transition écologique.", featured: false },
+  { name: "Ecomobiz", type: "Conseil / Accompagnement mobilité", city: "Montataire", dept: "Oise (60)", address: "4 avenue de la Libération, 60160 Montataire", phone: "06 95 26 86 52", email: "contact@ecomobiz.fr", url: "https://ecomobiz.fr/", desc: "Conseil et accompagnement des entreprises, collectivités et particuliers dans leurs projets de mobilité cyclable.", featured: false },
+  { name: "2R Aventure", type: "Conseil / Accompagnement mobilité", city: "Lille", dept: "Nord (59)", address: "30 rue Descartes, 59000 Lille", phone: "07 68 79 63 52", email: "contact@2raventure.com", url: "https://2raventure.com", desc: "Accompagne usagers, employeurs et collectivités vers une mobilité plus durable. Anime et connecte la filière régionale.", featured: true },
+  // CLUSTERS
+  { name: "Transalley", type: "Cluster / Accompagnement filière", city: "Famars", dept: "Nord (59)", address: "180 rue Joseph-Louis Lagrange, 59300 Famars", phone: "+33(0)3 62 26 02 26", email: "steven.pingon@transalley.com", url: "https://www.transalley.com/", desc: "Technopôle des mobilités et transports durables. Accompagne les innovations en mobilité. Interface entre recherche, industrie et déploiement.", featured: false },
+  { name: "Euratechnologies", type: "Cluster / Accompagnement filière", city: "Lille", dept: "Nord (59)", address: "Campus Le Blan-Lafont, 165 avenue de Bretagne, 59000 Lille", phone: "", email: "", url: "https://www.euratechnologies.com/", desc: "Campus d'innovation de la métropole lilloise. Écosystème de startups et d'entreprises innovantes.", featured: false },
+];
+
+// ============================================================
+// INTENT CONFIG
+// ============================================================
+const intentConfig = {
+  equiper: {
+    types: ["Magasin / Commerce vélo", "Fabricant", "Recycleur / Réemploi"],
+    deptFilter: "dept-equiper",
+    searchFilter: "search-equiper",
+    countEl: "count-equiper",
+    grid: "grid-equiper"
+  },
+  reparer: {
+    types: ["Aide à la réparation", "Réparation / Atelier", "Recycleur / Réemploi"],
+    deptFilter: "dept-reparer",
+    searchFilter: "search-reparer",
+    countEl: "count-reparer",
+    grid: "grid-reparer"
+  },
+  vacances: {
+    types: ["Location vélo"],
+    deptFilter: "dept-vacances",
+    searchFilter: "search-vacances",
+    countEl: "count-vacances",
+    grid: "grid-vacances"
+  },
+  apprendre: {
+    types: ["Formation / EPV", "Association usagers", "Conseil / Accompagnement mobilité"],
+    deptFilter: "dept-apprendre",
+    searchFilter: "search-apprendre",
+    countEl: "count-apprendre",
+    grid: "grid-apprendre"
+  },
+  fabriquer: {
+    types: ["Fabricant", "Fabricant / Accessoires"],
+    deptFilter: "dept-fabriquer",
+    searchFilter: "search-fabriquer",
+    countEl: "count-fabriquer",
+    grid: "grid-fabriquer"
+  },
+  tout: {
+    types: null,
+    typeFilter: "type-tout",
+    deptFilter: "dept-tout",
+    searchFilter: "search-tout",
+    countEl: "count-tout",
+    grid: "grid-tout"
+  }
+};
+
+let currentIntent = "equiper";
+
+function getTypeClass(type) {
+  if (type.includes("Magasin")) return "type-magasin";
+  if (type.includes("Aide") || type.includes("réparation")) return "type-reparation";
+  if (type.includes("Réparation") || type.includes("Atelier")) return "type-reparation";
+  if (type.includes("Location")) return "type-location";
+  if (type.includes("Fabricant")) return "type-fabricant";
+  if (type.includes("Formation")) return "type-formation";
+  if (type.includes("Association") || type.includes("usagers")) return "type-association";
+  if (type.includes("Conseil")) return "type-conseil";
+  if (type.includes("Recycleur")) return "type-recycleur";
+  if (type.includes("Cluster")) return "type-cluster";
+  if (type.includes("Stationnement")) return "type-stationnement";
+  return "type-conseil";
+}
+
+function getTypeShort(type) {
+  if (type.includes("Magasin")) return "Magasin";
+  if (type.includes("Aide")) return "Atelier solidaire";
+  if (type.includes("Réparation")) return "Atelier pro";
+  if (type.includes("Location")) return "Location";
+  if (type.includes("Fabricant")) return "Fabricant";
+  if (type.includes("Formation")) return "Formation";
+  if (type.includes("Association") || type.includes("usagers")) return "Association";
+  if (type.includes("Conseil")) return "Conseil mobilité";
+  if (type.includes("Recycleur")) return "Recycleur";
+  if (type.includes("Cluster")) return "Cluster";
+  if (type.includes("Stationnement")) return "Équipement";
+  return type;
+}
+
+function getTypeIcon(type) {
+  if (type.includes("Magasin")) return "🚲";
+  if (type.includes("Aide") || type.includes("réparation") || type.includes("Réparation")) return "🔧";
+  if (type.includes("Location")) return "🗺️";
+  if (type.includes("Fabricant")) return "🏭";
+  if (type.includes("Formation")) return "🎓";
+  if (type.includes("Association") || type.includes("usagers")) return "🤝";
+  if (type.includes("Conseil")) return "💡";
+  if (type.includes("Recycleur")) return "♻️";
+  if (type.includes("Cluster")) return "🔬";
+  return "📍";
+}
+
+function buildCard(actor) {
+  const icon = getTypeIcon(actor.type);
+  const typeClass = getTypeClass(actor.type);
+  const typeShort = getTypeShort(actor.type);
+  const url = actor.url && actor.url.length > 0 && actor.url !== "" ? actor.url : null;
+  const displayUrl = url ? (url.startsWith("http") ? url : "https://" + url) : null;
+  const hasContact = actor.phone || displayUrl || actor.email;
+
+  return `
+    <div class="card${actor.featured ? ' featured' : ''}">
+      <div class="card-head">
+        <div class="card-icon">${icon}</div>
+        <div class="card-title-block">
+          <div class="card-name">${actor.name}${actor.featured ? '<span class="star">★ À la une</span>' : ''}</div>
+          <div class="card-location">📍 ${actor.city} · ${actor.dept}</div>
+        </div>
+        <span class="type-badge ${typeClass}">${typeShort}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">${actor.desc}</p>
+      </div>
+      ${hasContact ? `
+      <div class="card-foot">
+        <div class="card-contact">
+          ${displayUrl ? `<a href="${displayUrl}" target="_blank">🔗 Site web</a>` : ''}
+          ${actor.email ? `<a href="mailto:${actor.email}">✉ ${actor.email}</a>` : ''}
+          ${actor.phone ? `<span class="phone">📞 ${actor.phone}</span>` : ''}
+        </div>
+        ${displayUrl ? `<a href="${displayUrl}" target="_blank" class="btn-cta">Voir →</a>` : ''}
+      </div>` : ''}
+    </div>
+  `;
+}
+
+function filterCards(intent) {
+  const cfg = intentConfig[intent];
+  const deptVal = document.getElementById(cfg.deptFilter)?.value || "";
+  const searchVal = (document.getElementById(cfg.searchFilter)?.value || "").toLowerCase();
+  const typeVal = cfg.typeFilter ? (document.getElementById(cfg.typeFilter)?.value || "") : null;
+
+  let pool = actors;
+
+  // Filter by intent types
+  if (cfg.types) {
+    pool = pool.filter(a => cfg.types.some(t => a.type.includes(t.split(" /")[0])));
+  }
+  if (typeVal) {
+    pool = pool.filter(a => a.type === typeVal);
+  }
+  if (deptVal) {
+    pool = pool.filter(a => a.dept === deptVal);
+  }
+  if (searchVal) {
+    pool = pool.filter(a =>
+      a.name.toLowerCase().includes(searchVal) ||
+      a.city.toLowerCase().includes(searchVal) ||
+      a.desc.toLowerCase().includes(searchVal)
+    );
+  }
+
+  // Sort: featured first
+  pool.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+  // Deduplicate by name
+  const seen = new Set();
+  pool = pool.filter(a => {
+    if (seen.has(a.name)) return false;
+    seen.add(a.name);
+    return true;
+  });
+
+  const grid = document.getElementById(cfg.grid);
+  const countEl = document.getElementById(cfg.countEl);
+
+  if (pool.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="big-icon">🔍</div><p>Aucun résultat pour cette recherche.<br>Essayez un autre département ou terme.</p></div>`;
+  } else {
+    grid.innerHTML = pool.map(buildCard).join("");
+  }
+
+  countEl.innerHTML = `<strong>${pool.length}</strong> résultat${pool.length > 1 ? 's' : ''}`;
+}
+
+function setIntent(intent, btn) {
+  currentIntent = intent;
+
+  // Update buttons
+  document.querySelectorAll('.intent-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Show/hide sections
+  const intents = ["equiper", "reparer", "vacances", "apprendre", "fabriquer", "tout"];
+  intents.forEach(i => {
+    const el = document.getElementById("section-" + i);
+    if (el) el.classList.toggle('hidden', i !== intent);
+  });
+
+  // Scroll to content
+  document.getElementById('main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Populate grid
+  filterCards(intent);
+}
+
+// Initial load
+window.addEventListener('DOMContentLoaded', () => {
+  filterCards('equiper');
+});
+</script>
+</body>
+</html>
+EOF
