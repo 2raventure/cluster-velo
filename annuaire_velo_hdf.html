@@ -485,6 +485,7 @@
   .type-recycleur { background: rgba(80,140,60,0.12); color: #3a7020; }
   .type-cluster { background: rgba(20,20,20,0.08); color: #333; }
   .type-stationnement { background: rgba(60,60,200,0.1); color: #2020a0; }
+  .type-quotidien { background: rgba(255,100,0,0.1); color: #b34000; }
 
   /* SPECIAL INFO BLOCKS */
   .info-block {
@@ -668,7 +669,7 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-kicker">Annuaire régional · 262 acteurs référencés</div>
+  <div class="hero-kicker">Annuaire régional · 275+ acteurs référencés</div>
   <h1>Trouvez <em>le bon acteur</em><br>à côté de chez vous</h1>
   <p class="hero-sub">Magasins, réparateurs, loueurs, fabricants, associations&nbsp;: tout l'écosystème vélo des Hauts-de-France en un seul endroit.</p>
 </section>
@@ -701,6 +702,11 @@
       <span class="icon">🏭</span>
       <span class="label">Fabrique locale</span>
       <span class="desc">Fabricants, savoir-faire régional</span>
+    </button>
+    <button class="intent-btn" data-intent="quotidien" onclick="setIntent('quotidien', this)">
+      <span class="icon">🚴</span>
+      <span class="label">Vélo au quotidien</span>
+      <span class="desc">Livreurs, artisans, services à vélo</span>
     </button>
     <button class="intent-btn" data-intent="tout" onclick="setIntent('tout', this)">
       <span class="icon">🔍</span>
@@ -840,7 +846,7 @@
 
     <div class="featured-banner">
       <span class="badge">Made in HDF</span>
-      <p>Des cadres en bambou à Douai (HELBOO), des composants de transmission à Sissonne (Spécialités T.A), des vélos sur mesure à Roubaix (La Fraise Cycles)… La filière productive est là.</p>
+      <p>Des cadres en bambou à Douai (HELBOO), des composants de transmission à Sissonne (Spécialités T.A), des vélos sur mesure à Roubaix (La Fraise Cycles), un triporteur modulable à Loos (Moduleo)… La filière productive est là.</p>
     </div>
 
     <div class="filters-bar">
@@ -861,9 +867,36 @@
   </div>
 
   <!-- INTENT: TOUT -->
+  <div id="section-quotidien" class="hidden">
+    <div class="section-title">Vélo <span>au quotidien</span></div>
+    <p class="section-sub">Livreurs, artisans, restaurateurs, artistes : ils ont choisi le vélo comme outil de travail. La preuve que le vélo porte tout.</p>
+
+    <div class="featured-banner">
+      <span class="badge">🚴 À vélo, tout est possible</span>
+      <p>Une plombière intervient à vélo (La Madeleine), une coopérative livre des courses à Dunkerque (Cargoélan), une pizzeria tourne en foodtruck vélo à Douai (La Roue Libre)… Ces acteurs montrent que le vélo n'est pas qu'un loisir : c'est une économie.</p>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filter-label">Département</span>
+      <select class="filter-select" id="dept-quotidien" onchange="filterCards('quotidien')">
+        <option value="">Tous</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <input type="text" class="search-input" id="search-quotidien" placeholder="Rechercher un acteur, une ville…" oninput="filterCards('quotidien')">
+      <span class="results-count" id="count-quotidien"></span>
+    </div>
+
+    <div class="cards-grid" id="grid-quotidien"></div>
+  </div>
+
+  <!-- INTENT: TOUT -->
   <div id="section-tout" class="hidden">
     <div class="section-title">Tous les <span>acteurs</span></div>
-    <p class="section-sub">262 structures référencées dans les 5 départements des Hauts-de-France.</p>
+    <p class="section-sub">275+ structures référencées dans les 5 départements des Hauts-de-France.</p>
 
     <div class="filters-bar">
       <span class="filter-label">Catégorie</span>
@@ -880,6 +913,7 @@
         <option value="Conseil / Accompagnement mobilité">Conseil mobilité</option>
         <option value="Stationnement vélo / Équipementier">Équipementiers</option>
         <option value="Cluster / Accompagnement filière">Clusters</option>
+        <option value="Vélo au quotidien">Vélo au quotidien</option>
       </select>
       <select class="filter-select" id="dept-tout" onchange="filterCards('tout')">
         <option value="">Tous dép.</option>
@@ -998,6 +1032,22 @@ const actors = [
   // CLUSTERS
   { name: "Transalley", type: "Cluster / Accompagnement filière", city: "Famars", dept: "Nord (59)", address: "180 rue Joseph-Louis Lagrange, 59300 Famars", phone: "+33(0)3 62 26 02 26", email: "steven.pingon@transalley.com", url: "https://www.transalley.com/", desc: "Technopôle des mobilités et transports durables. Accompagne les innovations en mobilité. Interface entre recherche, industrie et déploiement.", featured: false },
   { name: "Euratechnologies", type: "Cluster / Accompagnement filière", city: "Lille", dept: "Nord (59)", address: "Campus Le Blan-Lafont, 165 avenue de Bretagne, 59000 Lille", phone: "", email: "", url: "https://www.euratechnologies.com/", desc: "Campus d'innovation de la métropole lilloise. Écosystème de startups et d'entreprises innovantes.", featured: false },
+  // RÉPARATION PRO
+  { name: "Vélonord", type: "Réparation / Atelier", city: "Mons-en-Barœul", dept: "Nord (59)", address: "134 rue du Général De Gaulle, 59370 Mons-en-Barœul", phone: "03 62 27 88 40", email: "atelier.monsenbaroeul@velonord.fr", url: "https://www.facebook.com/p/Vélonord-Réparation-de-vélos-61558029653310/", desc: "Atelier de réparation professionnelle de vélos. Prise de rendez-vous en ligne. Artisan spécialisé à Mons-en-Barœul.", featured: false },
+  { name: "The Bicycle Repair Man", type: "Réparation / Atelier", city: "Douai", dept: "Nord (59)", address: "Imp. Lahure, 59500 Douai", phone: "06 74 74 08 46", email: "", url: "https://www.facebook.com/BicycleRipairMan/", desc: "Réparateur de vélos à domicile sur Douai et environs. Intervention chez vous, sans déplacement en atelier.", featured: false },
+  // FORMATION
+  { name: "Form@vélo — Charlotte Niewiadomski", type: "Formation / EPV", city: "Dunkerque / Grande-Synthe", dept: "Nord (59)", address: "Grande-Synthe, 59760", phone: "06 83 44 09 72", email: "", url: "https://formavelo.fr/", desc: "Cours de vélo collectifs pour particuliers à Dunkerque et Grande-Synthe, toutes les semaines. Pour apprendre à pédaler, reprendre confiance, circuler en ville.", featured: true },
+  // FABRICANTS CARGO / UTILITAIRE
+  { name: "Moduleo", type: "Fabricant", city: "Loos", dept: "Nord (59)", address: "265 rue Faidherbe, 59120 Loos", phone: "06 19 02 74 10", email: "pierre.deberghes@moduleo-bike.com", url: "https://www.moduleo-bike.com/", desc: "Concepteur et fabricant du Moduleo : triporteur pendulaire modulable. Vélo cargo innovant, filière utilitaire Made in HDF.", featured: true },
+  // CYCLOLOGISTIQUE & VÉLO AU QUOTIDIEN
+  { name: "Cargoélan", type: "Vélo au quotidien", city: "Dunkerque", dept: "Nord (59)", address: "Rue Gérard Plessiet, Cellule B3, 59430 Dunkerque", phone: "06 69 29 77 72", email: "", url: "https://cargoelan.fr/nos-services/", desc: "Coopérative de cyclologistique dunkerquoise. Livraisons à vélo cargo pour professionnels et particuliers (courses, collecte de sapins…). Preuve que le vélo porte tout.", featured: true },
+  { name: "Lille Bike", type: "Vélo au quotidien", city: "Lille", dept: "Nord (59)", address: "106 Rue d'Arras, 59800 Lille", phone: "06 42 06 53 01", email: "", url: "https://lille.bike/", desc: "Coopérative de livreurs à vélo. Cyclologistique urbaine à Lille. Le dernier kilomètre, décarbonné et local.", featured: true },
+  { name: "La Plombière à Vélo", type: "Vélo au quotidien", city: "La Madeleine", dept: "Nord (59)", address: "La Madeleine", phone: "", email: "laplombiereavelo@gmail.com", url: "https://laplombiereavelo.fr/", desc: "Plombière qui intervient à vélo. Artisanat du bâtiment décarbonné, preuve que le vélo porte même les outils.", featured: true },
+  { name: "La Roue Libre — Pizzeria", type: "Vélo au quotidien", city: "Douai", dept: "Nord (59)", address: "Douai", phone: "07 74 76 11 02", email: "velopizzeria.larouelibre@gmail.com", url: "https://www.facebook.com/pizzerialarouelibre/", desc: "Foodtruck pizza à vélo. La livraison et la vente en itinérance à la force des mollets. Convivialité et zéro carbone.", featured: false },
+  { name: "Moma Gato", type: "Vélo au quotidien", city: "Faches-Thumesnil", dept: "Nord (59)", address: "48 Avenue Désiré Verhaeghe, 59155 Faches-Thumesnil", phone: "", email: "moma.gato.lille@gmail.com", url: "https://moma-gato.com/", desc: "Traiteur et pâtisserie qui se déplace à vélo. Artisanat alimentaire en mobilité douce, ancré dans la métropole.", featured: false },
+  { name: "La Compagnie du Triporteur", type: "Vélo au quotidien", city: "Lille", dept: "Nord (59)", address: "27 rue Jean Bart, 59000 Lille", phone: "+33 7 63 99 83 78", email: "contact@compagnie-du-triporteur.org", url: "https://compagnie-du-triporteur.org/", desc: "Compagnie de spectacles qui produit et diffuse depuis un triporteur. Culture itinérante, vélo comme scène mobile.", featured: false },
+  // TILT / SCIC
+  { name: "Tilt — SCIC Transition Écologique", type: "Cluster / Accompagnement filière", city: "Grande-Synthe", dept: "Nord (59)", address: "1 rue Rigaud, Espace Desrumaux, 59760 Grande-Synthe", phone: "", email: "", url: "https://aktivmobiliti.fr", desc: "Coopérative de transition écologique hébergeant des entrepreneurs en mobilité durable, dont Aktivmobiliti. Filière vélo utilitaire et services.", featured: false },
 ];
 
 // ============================================================
@@ -1012,7 +1062,7 @@ const intentConfig = {
     grid: "grid-equiper"
   },
   reparer: {
-    types: ["Aide à la réparation", "Réparation / Atelier", "Recycleur / Réemploi"],
+    types: ["Aide à la réparation", "Réparation / Atelier", "Recycleur / Réemploi", "Réparation"],
     deptFilter: "dept-reparer",
     searchFilter: "search-reparer",
     countEl: "count-reparer",
@@ -1039,6 +1089,13 @@ const intentConfig = {
     countEl: "count-fabriquer",
     grid: "grid-fabriquer"
   },
+  quotidien: {
+    types: ["Vélo au quotidien"],
+    deptFilter: "dept-quotidien",
+    searchFilter: "search-quotidien",
+    countEl: "count-quotidien",
+    grid: "grid-quotidien"
+  },
   tout: {
     types: null,
     typeFilter: "type-tout",
@@ -1063,6 +1120,7 @@ function getTypeClass(type) {
   if (type.includes("Recycleur")) return "type-recycleur";
   if (type.includes("Cluster")) return "type-cluster";
   if (type.includes("Stationnement")) return "type-stationnement";
+  if (type.includes("Vélo au quotidien")) return "type-quotidien";
   return "type-conseil";
 }
 
@@ -1078,6 +1136,7 @@ function getTypeShort(type) {
   if (type.includes("Recycleur")) return "Recycleur";
   if (type.includes("Cluster")) return "Cluster";
   if (type.includes("Stationnement")) return "Équipement";
+  if (type.includes("Vélo au quotidien")) return "Vélo au quotidien";
   return type;
 }
 
@@ -1091,6 +1150,7 @@ function getTypeIcon(type) {
   if (type.includes("Conseil")) return "💡";
   if (type.includes("Recycleur")) return "♻️";
   if (type.includes("Cluster")) return "🔬";
+  if (type.includes("Vélo au quotidien")) return "🚴";
   return "📍";
 }
 
@@ -1185,7 +1245,7 @@ function setIntent(intent, btn) {
   btn.classList.add('active');
 
   // Show/hide sections
-  const intents = ["equiper", "reparer", "vacances", "apprendre", "fabriquer", "tout"];
+  const intents = ["equiper", "reparer", "vacances", "apprendre", "fabriquer", "quotidien", "tout"];
   intents.forEach(i => {
     const el = document.getElementById("section-" + i);
     if (el) el.classList.toggle('hidden', i !== intent);
