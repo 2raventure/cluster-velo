@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Filière Vélo — Hauts-de-France</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Barlow:wght@400;500;600&display=swap');
 
@@ -713,6 +715,11 @@
       <span class="label">Tous les acteurs</span>
       <span class="desc">Explorer l'annuaire complet</span>
     </button>
+    <button class="intent-btn" data-intent="carte" onclick="setIntent('carte', this)">
+      <span class="icon">🗾</span>
+      <span class="label">Carte</span>
+      <span class="desc">Trouver près de chez vous</span>
+    </button>
   </div>
 </section>
 
@@ -930,6 +937,49 @@
     <div class="cards-grid" id="grid-tout"></div>
   </div>
 
+  <!-- INTENT: CARTE -->
+  <div id="section-carte" class="hidden">
+    <div class="section-title">Carte <span>des acteurs</span></div>
+    <p class="section-sub">Explorez la filière vélo Hauts-de-France sur la carte. Cliquez sur un marqueur pour découvrir l'acteur.</p>
+
+    <div class="filters-bar">
+      <span class="filter-label">Catégorie</span>
+      <select class="filter-select" id="type-carte" onchange="updateMap()">
+        <option value="">Toutes</option>
+        <option value="Magasin / Commerce vélo">Magasins</option>
+        <option value="Aide à la réparation">Aide réparation</option>
+        <option value="Réparation / Atelier">Ateliers pro</option>
+        <option value="Location vélo">Location</option>
+        <option value="Fabricant">Fabricants</option>
+        <option value="Formation / EPV">Formation</option>
+        <option value="Association usagers">Associations</option>
+        <option value="Recycleur / Réemploi">Recycleurs</option>
+        <option value="Conseil / Accompagnement mobilité">Conseil mobilité</option>
+        <option value="Vélo au quotidien">Vélo au quotidien</option>
+      </select>
+      <select class="filter-select" id="dept-carte" onchange="updateMap()">
+        <option value="">Tous dép.</option>
+        <option value="Nord (59)">Nord (59)</option>
+        <option value="Pas-de-Calais (62)">Pas-de-Calais (62)</option>
+        <option value="Oise (60)">Oise (60)</option>
+        <option value="Somme (80)">Somme (80)</option>
+        <option value="Aisne (02)">Aisne (02)</option>
+      </select>
+      <span class="results-count" id="count-carte"></span>
+    </div>
+
+    <div id="map-container" style="width:100%;height:520px;border-radius:12px;overflow:hidden;border:2px solid var(--grey-mid);margin-top:1rem;position:relative;">
+      <div id="map" style="width:100%;height:100%;"></div>
+    </div>
+
+    <div style="margin-top:0.75rem;font-size:0.78rem;color:var(--grey-text);display:flex;align-items:center;gap:0.5rem;">
+      <span>🗺️ Fond de carte</span>
+      <a href="https://cartes.gouv.fr" target="_blank" style="color:var(--blue)">cartes.gouv.fr</a>
+      <span>· IGN Plan IGN v2 · Service découverte</span>
+      <span style="margin-left:auto;">Acteurs sans adresse géolocalisée non affichés.</span>
+    </div>
+  </div>
+
 </main>
 
 <!-- TER BANNER -->
@@ -996,7 +1046,7 @@ const actors = [
   // MAGASINS
   { name: "Bakfiets-pk", type: "Magasin / Commerce vélo", city: "Lille", dept: "Nord (59)", address: "Rue de la vignette, 59000 Lille", phone: "06 18 11 74 69", email: "lyonbakfiets@gmail.com", url: "http://bakfiets-pk.com", desc: "Vente de vélos neufs et d'occasion : triporteurs, biporteurs, vélos cargos, hollandais, tandems, perles rares.", featured: false },
   { name: "Le Hollandais vélo", type: "Magasin / Commerce vélo", city: "Lille", dept: "Nord (59)", address: "24 rue de la Barre, 59000 Lille", phone: "07 85 82 77 34", email: "lehollandaisvelo@gmail.com", url: "https://www.lehollandaisvelo.fr/", desc: "Vente et réparation de vélos du mardi au samedi de 11h à 19h. Spécialiste vélo urbain et d'occasion.", featured: false },
-  { name: "Atelier Babet", type: "Magasin / Commerce vélo", city: "Lambersart", dept: "Nord (59)", address: "368 Avenue de Dunkerque, 59130 Lambersart", phone: "+33 3 20 37 81 53", email: "", url: "https://www.atelier-babet.fr/", desc: "Révision et réparation de cycles, montage à la carte, café et vente d'accessoires.", featured: false },
+  // Atelier Babet retiré — fermé (déc. 2026)
   { name: "Cycling", type: "Magasin / Commerce vélo", city: "Hénin-Beaumont", dept: "Pas-de-Calais (62)", address: "Avenue du Bord des Eaux, 62110 Hénin-Beaumont", phone: "0366980700", email: "", url: "https://www.cycling.fr/", desc: "Vente et réparation de vélo. Réseau de magasins spécialisés.", featured: false },
   { name: "Ovelo Lille", type: "Magasin / Commerce vélo", city: "Villeneuve-d'Ascq", dept: "Nord (59)", address: "32 avenue de l'Avenir, 59650 Villeneuve-d'Ascq", phone: "03 74 09 91 21", email: "lille@ovelo.fr", url: "https://www.ovelo.fr/fr/content/64-la-boutique-du-velo-electrique-lille", desc: "Spécialiste VAE. Vente et réparation de vélos à assistance électrique.", featured: false },
   { name: "La Cyclerie Roubaisienne", type: "Magasin / Commerce vélo", city: "Roubaix", dept: "Nord (59)", address: "17 rue du Vielle Abreuvoir, 59100 Roubaix", phone: "06 27 67 27 42", email: "contact@lacyclerie.org", url: "https://www.facebook.com/people/La-Cyclerie-Roubaisienne/61579938291090/", desc: "Vente de vélos d'occasion. Acteur de la seconde vie du vélo à Roubaix, dans le réseau associatif local.", featured: true },
@@ -1060,7 +1110,7 @@ const actors = [
   // CONSEIL / MOBILITE
   { name: "Aktivmobiliti", type: "Conseil / Accompagnement mobilité", city: "Grande-Synthe", dept: "Nord (59)", address: "1 rue Rigaud – Espace Desrumaux, 59760 Grande-Synthe", phone: "06 28 13 18 57", email: "sebastien.torro-tokodi@aktivmobiliti.fr", url: "https://aktivmobiliti.fr", desc: "Accompagne tous les projets visant à réduire l'usage de la voiture individuelle. Hébergé par Tilt, coopérative de transition écologique.", featured: false },
   { name: "Ecomobiz", type: "Conseil / Accompagnement mobilité", city: "Montataire", dept: "Oise (60)", address: "4 avenue de la Libération, 60160 Montataire", phone: "06 95 26 86 52", email: "contact@ecomobiz.fr", url: "https://ecomobiz.fr/", desc: "Conseil et accompagnement des entreprises, collectivités et particuliers dans leurs projets de mobilité cyclable.", featured: false },
-  { name: "2R Aventure", type: "Conseil / Accompagnement mobilité", city: "Lille", dept: "Nord (59)", address: "30 rue Descartes, 59000 Lille", phone: "07 68 79 63 52", email: "contact@2raventure.com", url: "https://2raventure.com", desc: "Accompagne usagers, employeurs et collectivités vers une mobilité plus durable. Anime et connecte la filière régionale.", featured: true },
+  { name: "2R Aventure", type: "Conseil / Accompagnement mobilité", city: "Lambersart", dept: "Nord (59)", address: "11 rue des Blanchisseurs, 59130 Lambersart", phone: "07 68 79 63 52", email: "contact@2raventure.com", url: "https://2raventure.com", desc: "Accompagne usagers, employeurs et collectivités vers une mobilité plus durable. Anime et connecte la filière régionale.", featured: true },
   // CLUSTERS
   { name: "Transalley", type: "Cluster / Accompagnement filière", city: "Famars", dept: "Nord (59)", address: "180 rue Joseph-Louis Lagrange, 59300 Famars", phone: "+33(0)3 62 26 02 26", email: "steven.pingon@transalley.com", url: "https://www.transalley.com/", desc: "Technopôle des mobilités et transports durables. Accompagne les innovations en mobilité. Interface entre recherche, industrie et déploiement.", featured: false },
   { name: "Euratechnologies", type: "Cluster / Accompagnement filière", city: "Lille", dept: "Nord (59)", address: "Campus Le Blan-Lafont, 165 avenue de Bretagne, 59000 Lille", phone: "", email: "", url: "https://www.euratechnologies.com/", desc: "Campus d'innovation de la métropole lilloise. Écosystème de startups et d'entreprises innovantes.", featured: false },
@@ -1075,7 +1125,7 @@ const actors = [
   { name: "Cargoélan", type: "Vélo au quotidien", city: "Dunkerque", dept: "Nord (59)", address: "Rue Gérard Plessiet, Cellule B3, 59430 Dunkerque", phone: "06 69 29 77 72", email: "", url: "https://cargoelan.fr/nos-services/", desc: "Coopérative de cyclologistique dunkerquoise. Livraisons à vélo cargo pour professionnels et particuliers (courses, collecte de sapins…). Preuve que le vélo porte tout.", featured: true },
   { name: "Lille Bike", type: "Vélo au quotidien", city: "Lille", dept: "Nord (59)", address: "106 Rue d'Arras, 59800 Lille", phone: "06 42 06 53 01", email: "", url: "https://lille.bike/", desc: "Coopérative de livreurs à vélo. Cyclologistique urbaine à Lille. Le dernier kilomètre, décarbonné et local.", featured: true },
   { name: "La Plombière à Vélo", type: "Vélo au quotidien", city: "La Madeleine", dept: "Nord (59)", address: "La Madeleine", phone: "", email: "laplombiereavelo@gmail.com", url: "https://laplombiereavelo.fr/", desc: "Plombière qui intervient à vélo. Artisanat du bâtiment décarbonné, preuve que le vélo porte même les outils.", featured: true },
-  { name: "La Roue Libre — Pizzeria", type: "Vélo au quotidien", city: "Douai", dept: "Nord (59)", address: "Douai", phone: "07 74 76 11 02", email: "velopizzeria.larouelibre@gmail.com", url: "https://www.facebook.com/pizzerialarouelibre/", desc: "Foodtruck pizza à vélo. La livraison et la vente en itinérance à la force des mollets. Convivialité et zéro carbone.", featured: false },
+  { name: "La Roue Libre — Pizzeria", type: "Vélo au quotidien", city: "Faches-Thumesnil", dept: "Nord (59)", address: "Fâches-Thumesnil", phone: "07 74 76 11 02", email: "velopizzeria.larouelibre@gmail.com", url: "https://www.facebook.com/pizzerialarouelibre/", desc: "Foodtruck pizza à vélo. La livraison et la vente en itinérance à la force des mollets. Convivialité et zéro carbone.", featured: false },
   { name: "Moma Gato", type: "Vélo au quotidien", city: "Faches-Thumesnil", dept: "Nord (59)", address: "48 Avenue Désiré Verhaeghe, 59155 Faches-Thumesnil", phone: "", email: "moma.gato.lille@gmail.com", url: "https://moma-gato.com/", desc: "Traiteur et pâtisserie qui se déplace à vélo. Artisanat alimentaire en mobilité douce, ancré dans la métropole.", featured: false },
   { name: "La Compagnie du Triporteur", type: "Vélo au quotidien", city: "Lille", dept: "Nord (59)", address: "27 rue Jean Bart, 59000 Lille", phone: "+33 7 63 99 83 78", email: "contact@compagnie-du-triporteur.org", url: "https://compagnie-du-triporteur.org/", desc: "Compagnie de spectacles qui produit et diffuse depuis un triporteur. Culture itinérante, vélo comme scène mobile.", featured: false },
   // TILT / SCIC
@@ -1277,7 +1327,7 @@ function setIntent(intent, btn) {
   btn.classList.add('active');
 
   // Show/hide sections
-  const intents = ["equiper", "reparer", "vacances", "apprendre", "fabriquer", "quotidien", "tout"];
+  const intents = ["equiper", "reparer", "vacances", "apprendre", "fabriquer", "quotidien", "tout", "carte"];
   intents.forEach(i => {
     const el = document.getElementById("section-" + i);
     if (el) el.classList.toggle('hidden', i !== intent);
@@ -1286,8 +1336,301 @@ function setIntent(intent, btn) {
   // Scroll to content
   document.getElementById('main-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  // Populate grid
-  filterCards(intent);
+  // Carte : init + render
+  if (intent === 'carte') {
+    setTimeout(() => {
+      initMap();
+      updateMap();
+      map.invalidateSize();
+    }, 50);
+  } else {
+    // Populate grid
+    filterCards(intent);
+  }
+}
+
+// ============================================================
+// CARTE — Leaflet + IGN Plan IGN v2 (cartes.gouv.fr)
+// ============================================================
+
+// Géocodage statique par adresse/ville (lat, lng)
+// Source : IGN Géoplateforme + OpenStreetMap
+const GEO = {
+  // Nord (59) — villes principales
+  "Roubaix":                    [50.6916, 3.1736],
+  "Lille":                      [50.6292, 3.0573],
+  "Villeneuve-d'Ascq":          [50.6188, 3.1403],
+  "Tourcoing":                  [50.7236, 3.1613],
+  "Lambersart":                 [50.6436, 3.0239],
+  "Lomme":                      [50.6391, 2.9975],
+  "Hellemmes":                  [50.6228, 3.1044],
+  "Bondues":                    [50.6956, 3.1328],
+  "Mons-en-Barœul":             [50.6319, 3.1197],
+  "Sequedin":                   [50.6111, 2.9736],
+  "Roncq":                      [50.7572, 3.1206],
+  "Leers":                      [50.6853, 3.2622],
+  "Bailleul":                   [50.7389, 2.7369],
+  "Grande-Synthe":              [50.9994, 2.3031],
+  "Dunkerque":                  [51.0362, 2.3773],
+  "Cambrai":                    [50.1765, 3.2358],
+  "Lambres-lez-Douai":          [50.3706, 3.1047],
+  "Hautmont":                   [50.2497, 3.9242],
+  "Maubeuge":                   [50.2778, 3.9731],
+  "Aulnoy-lez-Valenciennes":    [50.3444, 3.5097],
+  "Petite-Forêt":               [50.3297, 3.5428],
+  "Valenciennes":               [50.3578, 3.5236],
+  "Wambrechies":                [50.6878, 3.0481],
+  "Douai":                      [50.3714, 3.0806],
+  "Loos":                       [50.6061, 3.0133],
+  "Halluin":                    [50.7847, 3.1281],
+  "La Madeleine":               [50.6572, 3.0789],
+  "Coudekerque-Branche":        [51.0192, 2.4036],
+  "Faches-Thumesnil":           [50.5908, 3.0714],
+  "Godewaersvelde":             [50.8017, 2.6578],
+  "Rouvignies":                 [50.3406, 3.5228],
+  // Pas-de-Calais (62)
+  "Arras":                      [50.2919, 2.7795],
+  "Calais":                     [50.9513, 1.8587],
+  "Vendin-le-Vieil":            [50.4303, 2.8072],
+  "Hénin-Beaumont":             [50.4219, 2.9494],
+  "Fouquières-lès-Béthune":     [50.5047, 2.6503],
+  "Longuenesse":                [50.7503, 2.2694],
+  "Saint-Omer":                 [50.7467, 2.2528],
+  "Saint-Martin-Boulogne":      [50.6997, 1.5839],
+  "Le Touquet":                 [50.5231, 1.5861],
+  "Le Touquet-Paris-Plage":     [50.5231, 1.5861],
+  "Cucq":                       [50.4889, 1.6333],
+  "Boulogne-sur-Mer":           [50.7256, 1.6136],
+  "Le Portel":                  [50.7033, 1.5753],
+  "Sangatte":                   [50.9361, 1.7461],
+  "Ambleteuse":                 [50.8181, 1.6097],
+  "Saint-Laurent-Blangy":       [50.3056, 2.8092],
+  // Somme (80)
+  "Amiens":                     [49.8941, 2.2958],
+  "Abbeville":                  [50.1055, 1.8349],
+  "Hallencourt":                [50.0536, 1.8694],
+  "Boves":                      [49.8456, 2.3733],
+  "Rue":                        [50.2694, 1.6681],
+  "Saint-Valéry-sur-Somme":     [50.1836, 1.6361],
+  // Oise (60)
+  "Beauvais":                   [49.4295, 2.0803],
+  "Compiègne":                  [49.4175, 2.8264],
+  "Creil":                      [49.2583, 2.4833],
+  "Montataire":                 [49.2578, 2.4428],
+  "Chantilly":                  [49.1942, 2.4722],
+  "Senlis":                     [49.2064, 2.5867],
+  "Lamorlaye":                  [49.1731, 2.4458],
+  "Orry La Ville":              [49.1239, 2.5119],
+  // Aisne (02)
+  "Sissonne":                   [49.5703, 3.8936],
+  // Fallback
+  "Famars":                     [50.3133, 3.5503],
+};
+
+// Coordonnées précises pour acteurs-clés (overrides le fallback par ville)
+const PRECISE_COORDS = {
+  "La Fraise Cycles":           [50.6889, 3.1778],
+  "Vera Cycling — 10 ans !":    [50.6950, 3.1700],
+  "O2feel":                     [50.6878, 3.0481],
+  "HELBOO":                     [50.3714, 3.0806],
+  "Moduleo":                    [50.6061, 3.0133],
+  "2R Aventure":                [50.6436, 3.0239],
+  "Cargoélan":                  [51.0362, 2.3773],
+  "Lille Bike":                 [50.6195, 3.0505],
+  "ADAV — Droit au vélo et à la marche": [50.6287, 3.0592],
+  "Transalley":                 [50.3133, 3.5503],
+  "Point T":                    [50.6436, 3.0239],
+  "Spécialités T.A":            [49.5703, 3.8936],
+  "FAVI":                       [50.0536, 1.8694],
+  "Valéo – New Mobility Center":[49.8941, 2.2958],
+  "Recyclerie Sportive":        [50.6916, 3.1736],
+  "ReCycle-Moi":                [50.6916, 3.1736],
+};
+
+// Picto + couleur par type de marqueur
+function markerStyle(type) {
+  if (type.includes("Fabricant"))              return { color: "#0050a4", emoji: "🏭" };
+  if (type.includes("Magasin"))                return { color: "#2563eb", emoji: "🚲" };
+  if (type.includes("Aide"))                   return { color: "#16a34a", emoji: "🔧" };
+  if (type.includes("Réparation") || type.includes("Atelier")) return { color: "#15803d", emoji: "⚙️" };
+  if (type.includes("Location"))               return { color: "#7c3aed", emoji: "🗺️" };
+  if (type.includes("Formation"))              return { color: "#b45309", emoji: "🎓" };
+  if (type.includes("Association"))            return { color: "#0891b2", emoji: "🤝" };
+  if (type.includes("Conseil"))                return { color: "#0050a4", emoji: "💡" };
+  if (type.includes("Recycleur"))              return { color: "#059669", emoji: "♻️" };
+  if (type.includes("Cluster"))               return { color: "#6b21a8", emoji: "🔬" };
+  if (type.includes("Vélo au quotidien"))      return { color: "#dc2626", emoji: "🚴" };
+  return { color: "#555f6e", emoji: "📍" };
+}
+
+function makeMarkerSvg(type, featured) {
+  const { color, emoji } = markerStyle(type);
+  const size = featured ? 38 : 30;
+  const fs = featured ? 18 : 14;
+  // Approche CSS pure : carré arrondi + pointe triangulaire en bas
+  return `<div style="
+    position: relative;
+    width: ${size}px;
+    height: ${size + 8}px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+  ">
+    <div style="
+      position: absolute;
+      top: 0; left: 0;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${color};
+      border-radius: 8px;
+      border: 2.5px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: ${fs}px;
+      line-height: 1;
+    ">${emoji}</div>
+    <div style="
+      position: absolute;
+      bottom: 0;
+      left: ${size/2 - 5}px;
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 8px solid ${color};
+    "></div>
+  </div>`;
+}
+
+function getActorCoords(actor) {
+  if (PRECISE_COORDS[actor.name]) return PRECISE_COORDS[actor.name];
+  if (GEO[actor.city]) return GEO[actor.city];
+  // Try to match dept capital
+  return null;
+}
+
+let map = null;
+let markersLayer = null;
+
+function initMap() {
+  if (map) return; // already initialized
+
+  map = L.map('map', {
+    center: [50.5, 2.9],
+    zoom: 8,
+    zoomControl: true,
+    attributionControl: true
+  });
+
+  // IGN Plan IGN v2 — Géoplateforme (cartes.gouv.fr) — service découverte, sans clé
+  L.tileLayer(
+    'https://data.geopf.fr/wmts?' +
+    'SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0' +
+    '&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2' +
+    '&STYLE=normal&FORMAT=image/png' +
+    '&TILEMATRIXSET=PM' +
+    '&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    {
+      attribution: '© <a href="https://www.ign.fr">IGN</a> · <a href="https://cartes.gouv.fr">cartes.gouv.fr</a>',
+      minZoom: 6,
+      maxZoom: 18,
+      tileSize: 256,
+    }
+  ).addTo(map);
+
+  markersLayer = L.layerGroup().addTo(map);
+}
+
+function updateMap() {
+  if (!map) initMap();
+
+  markersLayer.clearLayers();
+
+  const typeVal = document.getElementById('type-carte')?.value || "";
+  const deptVal = document.getElementById('dept-carte')?.value || "";
+
+  let pool = actors.filter(a => {
+    if (typeVal && a.type !== typeVal) return false;
+    if (deptVal && a.dept !== deptVal) return false;
+    return true;
+  });
+
+  // Déduplique par nom
+  const seen = new Set();
+  pool = pool.filter(a => {
+    if (seen.has(a.name)) return false;
+    seen.add(a.name);
+    return true;
+  });
+
+  // Petit jitter pour superpositions (même ville)
+  const cityCount = {};
+  let placed = 0;
+
+  pool.forEach(actor => {
+    const coords = getActorCoords(actor);
+    if (!coords) return;
+
+    const key = coords.join(',');
+    cityCount[key] = (cityCount[key] || 0) + 1;
+    const jitter = cityCount[key] > 1 ? (cityCount[key]-1) * 0.0012 : 0;
+    const lat = coords[0] + (cityCount[key] % 2 === 0 ? jitter : -jitter * 0.5);
+    const lng = coords[1] + (cityCount[key] % 3 === 0 ? jitter : jitter * 0.7);
+
+    const markerHtml = makeMarkerSvg(actor.type, actor.featured);
+    const size = actor.featured ? 38 : 30;
+    const pinH = size + 8;
+    const icon = L.divIcon({
+      html: markerHtml,
+      className: '',
+      iconSize: [size, pinH],
+      iconAnchor: [size / 2, pinH],
+      popupAnchor: [0, -(pinH + 4)],
+    });
+
+    // Lien "y aller" multimodal
+    const addrEncoded = encodeURIComponent(actor.address || (actor.name + ' ' + actor.city));
+    const cycloUrl = `https://www.geovelo.fr/fr/route?transportMode=BICYCLE&destination=${addrEncoded}`;
+    const trainUrl = `https://www.oui.sncf/train/recherche`;
+    const piétonUrl = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=;&to=${lat},${lng}`;
+    const voitureUrl = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=;&to=${lat},${lng}`;
+
+    const urlHtml = actor.url ? `<a href="${actor.url.startsWith('http') ? actor.url : 'https://'+actor.url}" target="_blank" style="color:#0050a4;font-weight:600">↗ Site web</a>` : '';
+    const phoneHtml = actor.phone ? `<span style="color:#555;">📞 ${actor.phone}</span>` : '';
+
+    const popup = L.popup({ maxWidth: 280 }).setContent(`
+      <div style="font-family:Arial,sans-serif;font-size:0.88rem;">
+        <strong style="font-size:0.98rem;color:#111;line-height:1.3;display:block;margin-bottom:2px">${actor.name}</strong>
+        <span style="color:#0050a4;font-weight:600;font-size:0.74rem;display:block;margin-bottom:3px">${actor.type}</span>
+        <span style="color:#666;font-size:0.78rem;">📍 ${actor.city} · ${actor.dept}</span>
+        ${actor.address && actor.address !== actor.city ? `<div style="color:#888;font-size:0.74rem;margin-top:1px">${actor.address}</div>` : ''}
+        <p style="margin:0.45rem 0 0.5rem;color:#333;font-size:0.8rem;line-height:1.4;">${actor.desc.substring(0, 150)}${actor.desc.length > 150 ? '…' : ''}</p>
+        ${urlHtml || phoneHtml ? `<div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;margin-bottom:0.6rem;">${urlHtml}${phoneHtml}</div>` : ''}
+        <div style="border-top:1px solid #e5e7eb;padding-top:0.5rem;margin-top:0.3rem;">
+          <span style="font-size:0.72rem;color:#666;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Y aller →</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.3rem;">
+            <a href="${cycloUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:3px;padding:3px 7px;background:#8DC63F;color:#fff;border-radius:4px;font-size:0.74rem;font-weight:600;text-decoration:none;">🚲 Vélo</a>
+            <a href="https://velotrain.fr/map" target="_blank" style="display:inline-flex;align-items:center;gap:3px;padding:3px 7px;background:#0050a4;color:#fff;border-radius:4px;font-size:0.74rem;font-weight:600;text-decoration:none;">🚆 Vélo + Train</a>
+            <a href="${piétonUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:3px;padding:3px 7px;background:#f3f4f6;color:#374151;border-radius:4px;font-size:0.74rem;font-weight:600;text-decoration:none;">🚶 À pied</a>
+            <a href="${voitureUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:3px;padding:3px 7px;background:#f3f4f6;color:#374151;border-radius:4px;font-size:0.74rem;font-weight:600;text-decoration:none;">🚗 Voiture</a>
+          </div>
+        </div>
+      </div>
+    `);
+
+    L.marker([lat, lng], { icon }).bindPopup(popup).addTo(markersLayer);
+    placed++;
+  });
+
+  const countEl = document.getElementById('count-carte');
+  if (countEl) countEl.innerHTML = `<strong>${placed}</strong> sur carte`;
+
+  // Ajuste le zoom si filtre actif
+  if (deptVal && placed > 0) {
+    const bounds = markersLayer.getLayers().map(m => m.getLatLng());
+    if (bounds.length > 1) {
+      map.fitBounds(L.latLngBounds(bounds).pad(0.15));
+    }
+  }
 }
 
 // Initial load
