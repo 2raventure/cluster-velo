@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Filière Vélo — Hauts-de-France</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Barlow:wght@400;500;600&display=swap');
 
   :root {
     --blue: #0050a4;
@@ -15,7 +15,7 @@
     --grey-light: #f2f4f7;
     --grey-mid: #e0e5ed;
     --grey-text: #555f6e;
-    --font-head: 'Barlow Condensed', 'Arial Black', sans-serif;
+    --font-head: 'Montserrat', 'Arial Black', sans-serif;
     --font-body: 'Barlow', Arial, sans-serif;
   }
 
@@ -57,7 +57,7 @@
     font-size: 1.7rem;
     font-weight: 900;
     color: var(--white);
-    letter-spacing: -0.5px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     line-height: 1;
   }
@@ -124,7 +124,7 @@
     color: var(--white);
     line-height: 1.05;
     text-transform: uppercase;
-    letter-spacing: -1px;
+    letter-spacing: 0.5px;
     margin-bottom: 8px;
   }
   .hero h1 em {
@@ -285,7 +285,7 @@
     font-weight: 900;
     color: var(--black);
     text-transform: uppercase;
-    letter-spacing: -0.5px;
+    letter-spacing: 1.5px;
     margin-bottom: 6px;
   }
   .section-title span { color: var(--blue); }
@@ -385,7 +385,7 @@
     color: var(--black);
     text-transform: uppercase;
     line-height: 1.2;
-    letter-spacing: -0.2px;
+    letter-spacing: 0.8px;
   }
   .card-name .star {
     color: var(--green);
@@ -605,7 +605,7 @@
     font-weight: 900;
     color: var(--white);
     text-transform: uppercase;
-    letter-spacing: -0.5px;
+    letter-spacing: 1.5px;
     line-height: 1.1;
     margin-bottom: 10px;
   }
@@ -953,11 +953,11 @@
 const actors = [
   // FABRICANTS (highlighted)
   { name: "La Fraise Cycles", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "117 Rue Montgolfier, 59100 Roubaix", phone: "06 38 15 65 85", email: "andreas@lafraisecycles.com", url: "", desc: "Fabrication artisanale de vélos sur mesure. Cours et formation initiale du métier d'artisan cadreur. Savoir-faire rare, ancré à Roubaix.", featured: true },
-  { name: "Vera Cycling", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "Roubaix", phone: "", email: "", url: "https://veracycling.fr", desc: "Fabrique des gapettes de cycliste Made in Hauts-de-France. Habille la charte du Vélodrome de Roubaix. Culture vélo locale incarnée.", featured: true },
+  { name: "Vera Cycling — 10 ans !", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "Roubaix", phone: "", email: "", url: "https://veracycling.fr", desc: "🎉 Fête ses 10 ans en décembre 2026 — Fabrique des gapettes de cycliste Made in Hauts-de-France depuis 2016. Habille la charte du Vélodrome de Roubaix. Culture vélo locale incarnée.", featured: true },
   { name: "O2feel", type: "Fabricant", city: "Wambrechies", dept: "Nord (59)", address: "137 All. de l'Ecopark, 59118 Wambrechies", phone: "+33 3 28 04 44 07", email: "contact@o2feel.com", url: "", desc: "Concepteur et assembleur de VAE en France. Unité d'assemblage dans la métropole lilloise, technologie et design uniques.", featured: false },
   { name: "HELBOO", type: "Fabricant", city: "Douai", dept: "Nord (59)", address: "764 Bd Lahure, 59500 Douai", phone: "+33666359094", email: "", url: "", desc: "Fabrique des vélos à assistance électrique en bambou et des casques en bambou. 3 médailles au concours l'Épine 2023.", featured: false },
   { name: "Origine Cycles", type: "Fabricant", city: "Rouvignies", dept: "Nord (59)", address: "550 Rue Marc Jodot, 59220 Rouvignies", phone: "03 27 88 10 10", email: "contact@origine-cycles.com", url: "", desc: "Montage à la carte de vélos sur mesure, à la main, par un technicien qualifié. 100% Made in Hauts-de-France.", featured: false },
-  { name: "Vebo", type: "Fabricant", city: "Roubaix", dept: "Nord (59)", address: "2 rue Nain, 59100 Roubaix", phone: "", email: "support@vebo.eco", url: "https://www.vebo.eco/", desc: "Transforme votre vélo traditionnel en vélo électrique en quelques secondes. 30 à 40 km d'autonomie. Accessible et réparable.", featured: false },
+  // Vebo retiré — dépôt de bilan (dec. 2026)
   { name: "BB — Bicyclette en Bois", type: "Fabricant", city: "Hellemmes", dept: "Nord (59)", address: "3 rue Charles Saint Venant, 59260 Hellemmes", phone: "", email: "guillaume.dumont@bicycletteenbois.fr", url: "https://www.bicycletteenbois.fr/", desc: "Vélo du quotidien avec cadre et fourche en bois : empreinte carbone faible, esthétique différenciante, plus-value sociale.", featured: false },
   { name: "Spécialités T.A", type: "Fabricant", city: "Sissonne", dept: "Aisne (02)", address: "41 bis rue de Laon, 02150 Sissonne", phone: "+33 (0)3 23 21 60 35", email: "france@specialites-ta.com", url: "https://specialites-ta.com/", desc: "Équipementier français du cycle installé à Sissonne. Fabrique des plateaux et pédaliers en aluminium pour les meilleurs coureurs.", featured: false },
   { name: "FAVI", type: "Fabricant", city: "Hallencourt", dept: "Somme (80)", address: "14 rue Louis Deneux, 80490 Hallencourt", phone: "07.76.72.42.43", email: "favi@favi.com", url: "", desc: "Participe à façonner la mobilité durable. Collaboration avec des entreprises innovantes du secteur des mobilités douces.", featured: false },
@@ -994,13 +994,17 @@ const actors = [
   { name: "Les Jantes du Nord", type: "Aide à la réparation", city: "Lille", dept: "Nord (59)", address: "41 rue Eugène Jacquet, 59000 Lille", phone: "", email: "", url: "http://www.lesjantesdunord.org/", desc: "Vente de vélos d'occasion. Atelier d'aide à la réparation : vous apprenez à réparer vous-même avec l'aide de bénévoles.", featured: false },
   { name: "Atelier Bicyclethique", type: "Aide à la réparation", city: "Halluin", dept: "Nord (59)", address: "35 rue Hector Berlioz, 59250 Halluin", phone: "", email: "", url: "https://droitauvelo.org/Halluin-Atelier-Bicyclethique", desc: "Atelier d'aide à la réparation. Prise de RDV obligatoire par email.", featured: false },
   { name: "Atelier Roues Libres", type: "Aide à la réparation", city: "Tourcoing", dept: "Nord (59)", address: "7 rue des Coulons, 59200 Tourcoing", phone: "", email: "", url: "https://droitauvelo.org/Tourcoing-Roues-Libres", desc: "Atelier d'auto-réparation animé par des bénévoles à Tourcoing.", featured: false },
-  { name: "Maubeuge atelier vélo ADAV", type: "Aide à la réparation", city: "Maubeuge", dept: "Nord (59)", address: "61 rue Jeanne d'Arc, 59600 Maubeuge", phone: "", email: "", url: "https://droitauvelo.org/Maubeuge-atelier-velo-participatif-et-solidaire-de-Droit-au-velo-1117", desc: "Atelier vélo participatif et solidaire. Bénévoles pour aider à réparer/entretenir votre vélo. Outillage, pièces d'occasion à prix libre.", featured: false },
+  { name: "Maubeuge atelier vélo ADAV", type: "Aide à la réparation", city: "Maubeuge", dept: "Nord (59)", address: "61 rue Jeanne d'Arc, 59600 Maubeuge", phone: "", email: "", url: "https://droitauvelo.org/Maubeuge-atelier-velo-participatif-et-solidaire-de-Droit-au-velo-1117", desc: "Atelier vélo participatif et solidaire animé par l'ADAV Droit au vélo et à la marche. Bénévoles pour aider à réparer/entretenir votre vélo. Outillage, pièces d'occasion à prix libre.", featured: false },
+  { name: "Atelier vélo ADAV Saint-Omer", type: "Aide à la réparation", city: "Saint-Omer", dept: "Pas-de-Calais (62)", address: "Saint-Omer", phone: "", email: "", url: "https://droitauvelo.org", desc: "Atelier vélo participatif et solidaire animé par l'antenne ADAV Droit au vélo et à la marche de Saint-Omer.", featured: false },
+  { name: "Atelier vélo ADAV Arras", type: "Aide à la réparation", city: "Arras", dept: "Pas-de-Calais (62)", address: "Arras", phone: "", email: "", url: "https://droitauvelo.org", desc: "Atelier vélo participatif et solidaire animé par l'antenne ADAV Droit au vélo et à la marche d'Arras.", featured: false },
+  { name: "Atelier vélo ADAV Saint-Laurent-Blangy", type: "Aide à la réparation", city: "Saint-Laurent-Blangy", dept: "Pas-de-Calais (62)", address: "Saint-Laurent-Blangy", phone: "", email: "", url: "https://droitauvelo.org", desc: "Atelier vélo participatif et solidaire animé par l'antenne ADAV Droit au vélo et à la marche de Saint-Laurent-Blangy.", featured: false },
   { name: "Bicycl'Up", type: "Aide à la réparation", city: "Lomme", dept: "Nord (59)", address: "183 rue Anatole France, 59160 Lomme", phone: "", email: "", url: "https://www.facebook.com/bicyclup59", desc: "Atelier associatif de réparation, autoréparation et valorisation de cycles, animé par des bénévoles.", featured: false },
   { name: "Cyclo-atelier Boulogne", type: "Aide à la réparation", city: "Boulogne-sur-Mer", dept: "Pas-de-Calais (62)", address: "Boulevard Chanzy, 62200 Boulogne-sur-Mer", phone: "", email: "", url: "https://cycleco-boulogne-sur-mer.fr/eco-atelier/", desc: "Atelier participatif. Adhésion 10€/an, espace et outils à disposition pour réparer/entretenir avec les conseils de l'équipe.", featured: false },
   { name: "Au5V — Ateliers Oise", type: "Aide à la réparation", city: "Creil", dept: "Oise (60)", address: "41 Place du Général de Gaulle, 60100 Creil", phone: "06 29 43 71 31", email: "contact@au5v.fr", url: "https://www.au5v.fr/", desc: "Association des usagers du vélo de l'Oise. Ateliers d'autoréparation à Clermont, Lamorlaye, Pont-Sainte-Maxence, Senlis.", featured: false },
   { name: "L'Île aux Cyclos", type: "Aide à la réparation", city: "Amiens", dept: "Somme (80)", address: "325 rue de verdun, 80000 Amiens", phone: "", email: "", url: "https://www.facebook.com/IleauxCyclosAmiens/", desc: "Atelier bénévole d'auto-réparation de vélos à Amiens. Outils et conseils disponibles.", featured: false },
   { name: "Atelier Vélo El'Cagette", type: "Aide à la réparation", city: "Roubaix", dept: "Nord (59)", address: "78 rue Descartes, 59100 Roubaix", phone: "", email: "", url: "https://elcagette-roubaix.org/", desc: "Atelier de réparation de vélo à Roubaix, dans la recyclerie-épicerie solidaire El'Cagette.", featured: false },
   // LOCATION
+  { name: "Point T", type: "Location vélo", city: "Lambersart", dept: "Nord (59)", address: "11 rue des Blanchisseurs, 59130 Lambersart", phone: "", email: "", url: "", desc: "Showroom, essai et location courte durée de vélo électrique. Espace animé par 2R Aventure. Ouverture prochaine.", featured: true },
   { name: "Cycling Tour Company", type: "Location vélo", city: "Lille", dept: "Nord (59)", address: "4 rue du Professeur Langevin, 59000 Lille", phone: "07.72.39.52.46", email: "", url: "https://www.cyclingtourcompany.com/location-velo-particulier", desc: "Location de vélo à la journée. Organisation d'événements team building et séminaires à vélo.", featured: false },
   { name: "Belle Bicyclette", type: "Location vélo", city: "Bailleul", dept: "Nord (59)", address: "9 Dievenstraete, 59270 Bailleul", phone: "+33 7 88 66 96 35", email: "bellebicyclette@gmail.com", url: "https://www.bellebicyclette.fr/", desc: "Location de vélos à la journée et demi-journée. VAE disponibles. Livraison/récupération en gare de Bailleul possible.", featured: false },
   { name: "La Station du Vélo 59", type: "Location vélo", city: "Dunkerque", dept: "Nord (59)", address: "18 impasse Derecker, 59140 Dunkerque", phone: "+336 32 42 07 63", email: "contact@station-velo-59.fr", url: "https://www.station-velo-59.fr", desc: "Location à partir de 15€ la demi-journée. Vélos avec ou sans assistance électrique.", featured: false },
@@ -1017,12 +1021,13 @@ const actors = [
   { name: "Buscyclette Amiens", type: "Location vélo", city: "Amiens", dept: "Somme (80)", address: "47 Place Alphonse Fiquet, 80000 Amiens", phone: "09 70 82 07 22", email: "", url: "https://www.ametis.fr/le-service-velos-buscyclette/", desc: "Location de vélo courte et longue durée : 1 journée à 1 an. Service Ametis.", featured: false },
   // FORMATION
   { name: "MCF Lille — École de vélo", type: "Formation / EPV", city: "Lille", dept: "Nord (59)", address: "4 rue du Professeur Langevin, 59000 Lille", phone: "06 21 55 84 03", email: "contact@ecolemcflille.com", url: "https://www.ecolemcflille.com", desc: "Moniteurs Cyclistes Français Lille. Cours, stages, animations et formations par moniteurs diplômés d'état. Apprendre à faire du vélo, rouler en ville, VTT, freestyle.", featured: false },
-  { name: "ADAV — Association Droit au Vélo", type: "Formation / EPV", city: "Lille", dept: "Nord (59)", address: "5 rue Jules de Vicq, 59800 Lille", phone: "03 20 86 17 25", email: "info@droitauvelo.org", url: "https://droitauvelo.org", desc: "Fondée en 1982. Promotion et facilitation des mobilités actives. Formation, accompagnement, ateliers partout en région.", featured: false },
+  { name: "ADAV — Droit au vélo et à la marche", type: "Formation / EPV", city: "Lille", dept: "Nord (59)", address: "5 rue Jules de Vicq, 59800 Lille", phone: "03 20 86 17 25", email: "info@droitauvelo.org", url: "https://droitauvelo.org", desc: "Fondée en 1982. Promotion et facilitation des mobilités actives. Formation, accompagnement, ateliers partout en région.", featured: false },
+  { name: "INCM — TFP Mécanicien Cycles", type: "Formation / EPV", city: "Lille", dept: "Nord (59)", address: "CMA Hauts-de-France, Lille", phone: "", email: "", url: "https://www.incm-formation.fr/formation/titre-mecanicien-cycles-demandeur-demploi/", desc: "Formation continue au Titre à Finalité Professionnelle Mécanicien Cycles, dispensée par l'INCM au sein de la CMA Hauts-de-France. 3 mois de formation + 3 semaines de stage. Sessions en cours et prévues en janvier et avril 2027.", featured: false },
   { name: "Bobebike", type: "Formation / EPV", city: "Chantilly", dept: "Oise (60)", address: "8 rue de Joinville, 60500 Chantilly", phone: "+33 6 03 44 89 73", email: "", url: "www.bobebike.com", desc: "Vente, réparation, location et formation vélo à Chantilly. Polyvalent et accessible.", featured: false },
   { name: "Oisocycle", type: "Formation / EPV", city: "Lamorlaye", dept: "Oise (60)", address: "Lamorlaye", phone: "", email: "", url: "https://www.oisocycle.fr", desc: "Formation et éducation au vélo dans l'Oise.", featured: false },
   { name: "Peps Trike Écomobilité", type: "Formation / EPV", city: "Coudekerque-Branche", dept: "Nord (59)", address: "Coudekerque-Branche", phone: "", email: "", url: "www.peps-trike.fr/accueil/Animations/ecole-de-v-lo/", desc: "École de vélo, animations écomobilité à Coudekerque-Branche.", featured: false },
   // ASSOCIATIONS
-  { name: "Droit au Vélo – ADAV", type: "Association usagers", city: "Lille", dept: "Nord (59)", address: "5 rue Jules de Vicq, 59800 Lille", phone: "03 20 86 17 25", email: "info@droitauvelo.org", url: "https://droitauvelo.org", desc: "Créée en 1982. Promotion des mobilités actives, gestion d'un réseau d'ateliers solidaires, plaidoyer collectivités.", featured: false },
+  { name: "ADAV — Droit au vélo et à la marche", type: "Association usagers", city: "Lille", dept: "Nord (59)", address: "5 rue Jules de Vicq, 59800 Lille", phone: "03 20 86 17 25", email: "info@droitauvelo.org", url: "https://droitauvelo.org", desc: "Créée en 1982. Promotion des mobilités actives, gestion d'un réseau d'ateliers solidaires, plaidoyer collectivités.", featured: false },
   { name: "AU5V", type: "Association usagers", city: "Creil", dept: "Oise (60)", address: "41 Place du Général de Gaulle, 60100 Creil", phone: "06 29 43 71 31", email: "contact@au5v.fr", url: "https://www.velooise.fr/", desc: "Association des usagers du vélo et voies vertes de l'Oise. Pratique utilitaire et de loisirs, modes doux.", featured: false },
   { name: "Veloxygène — Atelier réparations", type: "Aide à la réparation", city: "Amiens", dept: "Somme (80)", address: "60 Square Friant les Quatre Chênes, 80000 Amiens", phone: "0624154377", email: "guillaume.bellard@veloxygene-somme.fr", url: "https://www.veloxygene-somme.fr/", desc: "Atelier petite réparation et identification Bicycode certains samedis. Renseignez-vous auprès de Veloxygène.", featured: false },
   // CONSEIL / MOBILITE
